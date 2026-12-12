@@ -1,0 +1,48 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pytest:*)",
+      "Bash(python -m pytest:*)",
+      "Bash(ruff:*)",
+      "Bash(mypy:*)",
+      "Bash(pip install:*)",
+      "Bash(alembic:*)",
+      "Bash(uvicorn:*)",
+      "Bash(npm install:*)",
+      "Bash(npm run:*)",
+      "Bash(npx:*)",
+      "Bash(docker compose:*)",
+      "Bash(psql:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git checkout:*)",
+      "Bash(git switch:*)",
+      "Bash(git branch:*)",
+      "Bash(ls:*)",
+      "Bash(mkdir:*)",
+      "Bash(cat:*)",
+      "Bash(grep:*)",
+      "Bash(git merge:*)",
+      "Bash(git tag --list:*)"
+    ],
+    "deny": [
+      "Read(./samples/**)",
+      "Edit(./samples/**)",
+      "Read(./.env)",
+      "Read(./backend/.env)",
+      "Read(./frontend/.env*)",
+      "Bash(git push:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(rm -rf:*)",
+      "Edit(./backend/app/modules/sgs/**)",
+      "Bash(git checkout main:*)",
+      "Bash(git switch main:*)",
+      "Bash(git merge main:*)",
+      "Bash(git rebase:*)",
+      "Bash(git branch -D:*)"
+    ]
+  }
+}

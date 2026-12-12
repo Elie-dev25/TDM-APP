@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clients — Maquette TDM</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap">
+<style>
+
+.ph{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:24px}
+.ph p{margin:0}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #E3E8ED;border-radius:12px;overflow:hidden;margin-bottom:24px}
+.kp>a{display:block;padding:16px 20px 14px;border-left:1px solid #EEF1F4;text-decoration:none;color:#17232B}
+.kp>a:first-child{border-left:0}
+.kp>a:hover{background:#F8FAFB}
+.kp .k{display:flex;align-items:center;gap:6px;font-size:13px;color:#5B6B76;font-weight:500}
+.kp .v{display:flex;align-items:baseline;gap:8px;margin-top:8px;font-size:26px;font-weight:600;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.kp .v small{font-size:13px;font-weight:500;color:#5B6B76;letter-spacing:0}
+.kp .s{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;font-size:12.5px;color:#5B6B76}
+.dl{display:inline-flex;align-items:center;gap:3px;font-weight:600;padding:1px 6px;border-radius:5px}
+.up{color:#1B6B3A;background:#DDF1E4}.dn{color:#A3261D;background:#FDE3E1}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.sec-h h2{margin:0;font-size:15px;font-weight:600}
+.sec-h a{font-size:13px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:2px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{height:36px;padding:0 14px;text-align:left;font-size:12.5px;font-weight:500;color:#5B6B76;background:#F8FAFB;border-bottom:1px solid #EEF1F4;white-space:nowrap}
+.tbl td{height:56px;padding:0 14px;border-bottom:1px solid #EEF1F4;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover td{background:#F8FAFB}
+.tbl .r{text-align:right}
+.bdg{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:500;white-space:nowrap;border:1px solid transparent}
+.bdg::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.b-att{background:#FFF4DE;color:#8A4B00;border-color:#F6DFAF}
+.b-arr{background:#E2F0F8;color:#14587D;border-color:#C5DFEE}
+.b-out{background:#E5F4EA;color:#1B6B3A;border-color:#C3E4CE}
+.b-late{background:#FDE3E1;color:#A3261D;border-color:#F6C4BF}
+.av{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex:none}
+.stp{display:flex;align-items:center;gap:4px}
+.stp i{width:22px;height:4px;border-radius:2px;background:#E3E8ED}
+.stp i.on{background:#1F6E96}
+.al{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid #EEF1F4}
+.al:last-child{border-bottom:0}
+.al .ico{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none}
+.al b{display:block;font-size:13.5px;font-weight:600}
+.al span{display:block;font-size:13px;color:#5B6B76;margin-top:2px;line-height:1.45}
+.al a{font-size:13px;font-weight:500;text-decoration:none}
+.ch{display:flex;align-items:flex-end;gap:10px;height:150px;padding:0 4px}
+.ch div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.ch i{display:block;width:100%;max-width:34px;border-radius:5px 5px 2px 2px;background:#CFE5F2}
+.ch i.cur{background:#1F6E96}
+.ch span{font-size:11.5px;color:#5B6B76}
+.ev{display:flex;gap:12px;position:relative;padding:0 0 18px}
+.ev::before{content:"";position:absolute;left:13px;top:28px;bottom:2px;width:1px;background:#E3E8ED}
+.ev:last-child::before{display:none}
+.ev .ico{width:27px;height:27px;border-radius:50%;background:#F1F4F6;color:#34444E;display:flex;align-items:center;justify-content:center;flex:none;border:1px solid #E3E8ED}
+.ev p{margin:3px 0 0;font-size:13.5px;line-height:1.45}
+.ev time{display:block;font-size:12px;color:#5B6B76;margin-top:2px}
+
+.fs{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px 32px;padding:26px 0;border-top:1px solid #EEF1F4}
+.fs:first-child{border-top:0;padding-top:8px}
+.fs h2{margin:0;font-size:14.5px;font-weight:600}
+.fs .d{margin:4px 0 0;font-size:13px;line-height:1.5;color:#5B6B76}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 18px}
+.pc{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid #E3E8ED;border-radius:10px;background:#F8FAFB;font-size:13px;line-height:1.5;color:#34444E;margin-top:10px}
+.li{width:100%;border-collapse:collapse;font-size:13.5px}
+.li th{height:34px;padding:0 8px;text-align:left;font-size:12.5px;font-weight:500;color:#5B6B76;border-bottom:1px solid #EEF1F4}
+.li td{padding:8px;border-bottom:1px solid #EEF1F4;vertical-align:middle}
+.li .inp{min-height:36px;font-size:13.5px;padding:0 10px}
+.li .r,.li .r .inp{text-align:right}
+.add{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:0 8px;min-height:34px;border:0;background:none;color:#1F6E96;font:500 13.5px 'Inter',sans-serif;cursor:pointer;border-radius:7px}
+.add:hover{background:#E2F0F8}
+.rest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #E3E8ED;border-radius:10px;overflow:hidden;margin-top:12px}
+.rest>div{padding:12px 14px;border-left:1px solid #EEF1F4}
+.rest>div:first-child{border-left:0}
+.rest p{margin:0}
+.rest .k{font-size:12px;color:#5B6B76;font-weight:500}
+.rest .v{margin-top:4px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.rest .x{margin-top:2px;font-size:12.5px;color:#5B6B76;font-variant-numeric:tabular-nums}
+.sum{border:1px solid #E3E8ED;border-radius:12px;overflow:hidden}
+.sum .h{padding:16px 18px;border-bottom:1px solid #EEF1F4;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sum .ln{display:flex;justify-content:space-between;gap:12px;padding:7px 18px;font-size:13.5px;color:#34444E;font-variant-numeric:tabular-nums}
+.sum .tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:8px;padding:14px 18px;border-top:1px solid #EEF1F4;background:#F8FAFB}
+.ck2{display:flex;gap:10px;align-items:center;padding:8px 18px;font-size:13px;color:#34444E}
+.ck2 svg{color:#1B6B3A;flex:none}
+
+.kv{display:grid;grid-template-columns:170px minmax(0,1fr);gap:11px 16px;margin:0;font-size:13.5px}
+.kv dt{color:#5B6B76}.kv dd{margin:0;font-weight:500;min-width:0}
+.cardp{padding:20px 22px}
+.cardh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid #EEF1F4}
+.cardh h2{margin:0;font-size:15px;font-weight:600}
+.back{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:500;color:#5B6B76;text-decoration:none;margin-bottom:10px}
+.back:hover{color:#17232B}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:500;background:#F1F4F6;color:#34444E;white-space:nowrap}
+.warn{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #F6DFAF;background:#FFF8EA;border-radius:9px;font-size:13px;line-height:1.45;color:#6E3D00;margin-top:10px}
+.warn svg{flex:none;margin-top:1px;color:#B26A00}
+.info{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #C5DFEE;background:#F1F7FB;border-radius:9px;font-size:13px;line-height:1.45;color:#14587D;margin-top:10px}
+.info svg{flex:none;margin-top:1px}
+.lock{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#5B6B76}
+.hist{width:100%;border-collapse:collapse;font-size:13px}
+.hist th{text-align:left;font-weight:500;color:#5B6B76;font-size:12.5px;padding:0 12px;height:34px;background:#F8FAFB;border-bottom:1px solid #EEF1F4}
+.hist td{padding:9px 12px;border-bottom:1px solid #EEF1F4;vertical-align:top}
+.hist tr:last-child td{border-bottom:0}
+.hist s{color:#8A99A5}
+.fic{width:34px;height:34px;border-radius:8px;background:#FDE3E1;color:#A3261D;display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;flex:none}
+.drop{border:1.5px dashed #B9D8EA;background:#F7FBFD;border-radius:12px;padding:26px;text-align:center}
+.grid-r{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid #E3E8ED;border-radius:10px;overflow:hidden;font-size:13px}
+.grid-r>div{padding:9px 12px;border-top:1px solid #EEF1F4;display:flex;align-items:center}
+.grid-r>div:nth-child(-n+5){border-top:0;background:#F8FAFB;color:#5B6B76;font-size:12.5px;font-weight:500}
+.grid-r>div:not(:nth-child(5n+1)){justify-content:center}
+.grid-r input{width:16px;height:16px;accent-color:#1F6E96}
+
+
+/*theme2: clair moderne, couleurs d'origine*/
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:#17232B;background:#F4F6F8;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+*{box-sizing:border-box}
+a{color:#1F6E96}a:hover{color:#195A7B}
+::selection{background:#CFE5F2}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.92em;letter-spacing:-.01em}
+.n,.num{font-variant-numeric:tabular-nums}
+/* coque */
+.app{display:flex;flex-wrap:wrap;align-items:stretch;min-height:100%;background:#F4F6F8}
+.sb{flex:0 0 244px;max-width:100%;padding:16px 12px 14px;display:flex;flex-direction:column;gap:18px}
+.sb-logo{display:block;padding:4px 10px 2px}
+.sb-logo img{display:block;width:142px;height:auto}
+.sb-k{display:flex;align-items:center;gap:8px;width:100%;min-height:38px;padding:0 10px;border:1px solid #E3E8ED;border-radius:9px;background:#fff;color:#5B6B76;font:400 13.5px 'Inter',sans-serif;cursor:pointer;box-shadow:0 1px 1px rgba(23,35,43,.03)}
+.sb-k:hover{border-color:#CBD3DA}
+.sb-k kbd{margin-left:auto;font:500 11px 'Inter',sans-serif;color:#5B6B76;background:#F4F6F8;border:1px solid #E3E8ED;border-radius:5px;padding:1px 5px}
+.sb nav{display:flex;flex-direction:column;gap:1px}
+.sb-h{margin:0 0 4px 10px;font-size:11.5px;font-weight:500;color:#6B7A85}
+.sb .nav{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border-radius:8px;border:1px solid transparent;color:#34444E;text-decoration:none;font-size:14px;font-weight:500;position:relative;background:none}
+.sb .nav svg{color:#6B7A85;flex:none}
+.sb .nav:hover{background:#E9EEF2;color:#17232B}
+.sb .nav.on{background:#fff;border-color:#E3E8ED;color:#17232B;font-weight:600;box-shadow:0 1px 2px rgba(23,35,43,.06)}
+.sb .nav.on svg{color:#1F6E96}
+.sb .nav .cnt{margin-left:auto;font-size:12px;font-weight:600;color:#14587D;background:#E2F0F8;border-radius:6px;padding:1px 7px}
+.sb .nav .cnt.r{color:#A3261D;background:#FDE3E1}
+.sb .nav::before{display:none}
+.sb-rh{margin-top:auto}
+.usr{display:flex;align-items:center;gap:10px;padding:8px 6px 0 8px;border-top:1px solid #E3E8ED;padding-top:14px}
+.usr i{width:32px;height:32px;border-radius:50%;background:#1F6E96;color:#fff;font:600 12px 'Inter',sans-serif;display:flex;align-items:center;justify-content:center;font-style:normal;flex:none}
+.usr b{display:block;font-size:13px;font-weight:600;color:#17232B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.usr span{display:block;font-size:12px;color:#5B6B76}
+.usr a{margin-left:auto;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;color:#5B6B76}
+.usr a:hover{background:#E9EEF2;color:#17232B}
+.pn{flex:999 1 560px;min-width:0;margin:8px 8px 8px 0;background:#fff;border:1px solid #E3E8ED;border-radius:14px;box-shadow:0 1px 3px rgba(23,35,43,.05);display:flex;flex-direction:column;overflow:hidden}
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;min-height:52px;padding:8px 20px 8px 28px;border-bottom:1px solid #EEF1F4}
+.bc{display:flex;align-items:center;gap:6px;font-size:13.5px;color:#5B6B76}
+.bc a{color:#5B6B76;text-decoration:none}.bc a:hover{color:#17232B}
+.bc b{color:#17232B;font-weight:500}
+.bc svg{color:#A9B5BE}
+.hd-r{margin-left:auto;display:flex;align-items:center;gap:4px}
+.ib{position:relative;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;border:0;background:none;color:#5B6B76;cursor:pointer}
+.ib:hover{background:#F1F4F6;color:#17232B}
+.ib b{position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%;background:#D64545;box-shadow:0 0 0 2px #fff}
+.ct{padding:28px 32px 48px}
+main h1{font-family:'Inter',sans-serif!important;font-size:24px!important;font-weight:600!important;letter-spacing:-.022em;line-height:1.25;color:#17232B}
+main h2,main h3{letter-spacing:-.01em}
+/* composants */
+.card{background:#fff;border:1px solid #E3E8ED;border-radius:12px;box-shadow:none}
+.card .t{font-size:15px;font-weight:600;color:#17232B}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 14px;border-radius:9px;font:500 14px 'Inter',sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;white-space:nowrap;transition:background .12s,border-color .12s,box-shadow .12s}
+.btn.pri{background:#1F6E96;color:#fff;box-shadow:0 1px 2px rgba(20,88,125,.3),inset 0 1px 0 rgba(255,255,255,.12)}
+.btn.pri:hover{background:#195A7B;color:#fff}
+.btn.sec{background:#fff;color:#17232B;border-color:#DCE2E7;box-shadow:0 1px 2px rgba(23,35,43,.05)}
+.btn.sec:hover{background:#F8FAFB;border-color:#CBD3DA;color:#17232B}
+.btn.gh{background:none;color:#34444E}.btn.gh:hover{background:#F1F4F6;color:#17232B}
+.btn:focus-visible,.chip:focus-visible,.tab:focus-visible,.seg:focus-visible,a:focus-visible,.ib:focus-visible{outline:2px solid #1F6E96;outline-offset:2px}
+.row .btn,.hr .btn,.fr .btn,.cr .btn,.pr .btn,.sr .btn,.mr .btn,td .btn{min-height:32px;padding:0 10px;font-size:13px}
+.inp{min-height:38px;border:1px solid #DCE2E7;border-radius:9px;padding:0 12px;font:inherit;font-size:14px;color:#17232B;background:#fff;width:100%;box-shadow:0 1px 1px rgba(23,35,43,.03);transition:border-color .12s,box-shadow .12s}
+.inp:hover{border-color:#CBD3DA}
+.inp:focus{outline:0;border-color:#1F6E96;box-shadow:0 0 0 3px rgba(31,110,150,.16)}
+.inp.ro,.inp[readonly]{background:#F8FAFB;color:#34444E}
+.inp.calc{font-weight:600}
+.lbl{display:block;margin:0 0 6px;font-size:13px;font-weight:500;color:#34444E}
+.help{margin:6px 0 0;font-size:12.5px;line-height:1.45;color:#5B6B76}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border:1px solid #E3E8ED;border-radius:8px;background:#fff;font:500 13px 'Inter',sans-serif;color:#34444E;cursor:pointer}
+.chip:hover{background:#F8FAFB}
+.chip .n{font-size:12px;color:#5B6B76}
+.chip.on{background:#E2F0F8;border-color:#B9D8EA;color:#14587D}
+.chip.on .n{color:#14587D}
+.tab{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 2px;margin-right:22px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;font:500 14px 'Inter',sans-serif;color:#5B6B76;cursor:pointer;text-decoration:none}
+.tab:hover{color:#17232B}
+.tab.on{color:#17232B;border-bottom-color:#1F6E96}
+.seg{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 14px;border:0;background:none;color:#5B6B76;font:500 13.5px 'Inter',sans-serif;text-decoration:none;cursor:pointer;border-radius:7px}
+.seg.on{background:#fff;color:#17232B;box-shadow:0 1px 2px rgba(23,35,43,.1),0 0 0 1px #E3E8ED}
+[role=group]:has(> .seg){background:#F1F4F6;border-radius:9px;padding:3px;gap:2px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:500;line-height:1.5;white-space:nowrap}
+/* tableaux en grille des autres écrans */
+.row,.hr,.fr,.cr,.pr,.sr,.mr{border-top-color:#EEF1F4!important}
+.row.head,.hr.head,.fr.head,.cr.head,.pr.head,.sr.head,.mr.head,.rt.head{background:#F8FAFB!important;color:#5B6B76!important;font-size:12.5px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important}
+.row:not(.head):hover,.hr:not(.head):not(.tot):hover,.cr:not(.head):hover,.pr:not(.head):hover,.sr:not(.head):not(.tot):hover{background:#F8FAFB!important}
+.fr.tot,.hr.tot,.sr.tot,.mr.tot{background:#F4F8FB!important;font-weight:600}
+.th{font-size:12.5px!important;font-weight:500!important;color:#5B6B76!important;text-transform:none!important;letter-spacing:0!important}
+.kv dt{color:#5B6B76;font-size:13px}
+.bar{height:6px;border-radius:3px;background:#EEF1F4;overflow:hidden}.bar>i{display:block;height:100%;border-radius:3px;background:#1F6E96}
+@media print{.sb,.hd,.noprint{display:none!important}}
+
+</style>
+</head>
+<body>
+<div id="app">
+<div class="app">
+<aside class="sb">
+<a class="sb-logo" href="Accueil.html"><img src="logo.png" alt="Transit des Montagnes"></a>
+<button class="sb-k" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Rechercher<kbd>Ctrl K</kbd></button>
+<nav aria-label="Navigation principale">
+<a class="nav" href="Accueil.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Accueil</span></a>
+<a class="nav" href="Main.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Nouvelle facture</span></a>
+<a class="nav" href="Conteneurs.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg><span>Conteneurs</span><span class="cnt r">3</span></a>
+<a class="nav" href="Archivage.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg><span>Archivage</span></a>
+<a class="nav" href="Hadd.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg><span>Registre H.A.D</span></a>
+<a class="nav" href="Cotation.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Facture &amp; Cotation</span></a>
+<a class="nav" href="SgsImport.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 9h8M8 12h8M8 15h5"/></svg><span>Analyse D.I SGS</span></a>
+</nav>
+<nav aria-label="Données de référence">
+<p class="sb-h">Données</p>
+<a class="nav on" href="Clients.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .7 3.5 2.4 3.5 5.5"/></svg><span>Clients</span></a>
+<a class="nav" href="Fournisseurs.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 9h8v12M4 21h16M8 8h1M8 12h1M8 16h1M16 13h1M16 17h1"/></svg><span>Fournisseurs</span></a>
+<a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg><span>Produits</span></a>
+</nav>
+<nav class="sb-rh" aria-label="Ressources humaines">
+<p class="sb-h">RH</p>
+<a class="nav" href="Utilisateurs.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>Utilisateurs</span></a>
+<a class="nav" href="Salaires.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 10v4M18 10v4"/></svg><span>Salaires</span></a>
+</nav>
+<div class="usr"><i>TM</i><div style="min-width:0"><b>Transit des Montagnes</b><span>Administrateur</span></div><a href="Connexion.html" aria-label="Se déconnecter" title="Se déconnecter"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h11"/></svg></a></div>
+</aside>
+<div class="pn">
+<header class="hd">
+<nav class="bc" aria-label="Fil d'Ariane"><b>Données</b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><b>Clients</b></nav>
+<div class="hd-r">
+<button class="ib" type="button" aria-label="Aide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></svg></button>
+<button class="ib" type="button" aria-label="Notifications, 2 nouvelles"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b></b></button>
+</div>
+</header>
+<main class="ct">
+<div style="max-width:1200px"><div class="ph"><div style="min-width:0"><h1 style="margin:0">Clients</h1><p style="margin:4px 0 0;font-size:14px;color:#5B6B76">11 clients, repris dans les factures, cotations et le registre H.A.D.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Exporter</button><button class="btn pri" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter un client</button></div></div><div class="tb2"><div class="srch"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="inp" type="search" placeholder="Nom, NIU ou login OTP" aria-label="Rechercher un client"></div><span style="margin-left:auto;font-size:13px;color:#5B6B76">Mots de passe masqués, jamais exportés</span></div><div class="card" style="overflow:hidden"><div style="overflow-x:auto"><table class="tbl" style="min-width:880px"><thead><tr><th scope="col">Client</th><th scope="col">NIU</th><th scope="col">Login OTP</th><th scope="col">Téléphone</th><th scope="col">E-mail</th><th scope="col"></th></tr></thead><tbody><tr><td><a href="FicheClient.html" style="text-decoration:none;color:inherit"><span style="display:inline-flex;align-items:center;gap:10px"><span class="av" style="background:#FFF4DE;color:#8A4B00">GS</span><span style="font-weight:500">GUYTAL SARL</span></span></a></td><td><span class="mono">M122316320487E</span></td><td><span class="mono">TGTALOM1</span></td><td>696 814 630</td><td>guytalsarl2023@gmail.com</td><td><a class="btn sec" href="FicheClient.html">Ouvrir</a></td></tr><tr><td><a href="FicheClient.html" style="text-decoration:none;color:inherit"><span style="display:inline-flex;align-items:center;gap:10px"><span class="av" style="background:#F3E8FB;color:#6B3B8C">ES</span><span style="font-weight:500">EMAMA SARL</span></span></a></td><td><span class="mono">M122316315211L</span></td><td><span class="mono">MEMAKA1</span></td><td>697 347 544</td><td>emamaemamasarl@gmail.com</td><td><a class="btn sec" href="FicheClient.html">Ouvrir</a></td></tr><tr><td><a href="FicheClient.html" style="text-decoration:none;color:inherit"><span style="display:inline-flex;align-items:center;gap:10px"><span class="av" style="background:#FFF4DE;color:#8A4B00">JS</span><span style="font-weight:500">JOVELL SARL</span></span></a></td><td><span class="mono">M122316320515Y</span></td><td><span class="mono">TJSILATCHOM</span></td><td>—</td><td>—</td><td><a class="btn sec" href="FicheClient.html">Ouvrir</a></td></tr><tr><td><a href="FicheClient.html" style="text-decoration:none;color:inherit"><span style="display:inline-flex;align-items:center;gap:10px"><span class="av" style="background:#E2F0F8;color:#14587D">FT</span><span style="font-weight:500">FRANCK TEXTILES</span></span></a></td><td><span class="mono">M122417466363Z</span></td><td><span class="mono">TSFRANCK1</span></td><td>—</td><td>—</td><td><a class="btn sec" href="FicheClient.html">Ouvrir</a></td></tr><tr><td><a href="FicheClient.html" style="text-decoration:none;color:inherit"><span style="display:inline-flex;align-items:center;gap:10px"><span class="av" style="background:#E2F0F8;color:#14587D">ST</span><span style="font-weight:500">SCI TAME</span></span></a></td><td><span class="tag" style="background:#FFF4DE;color:#8A4B00">À compléter</span></td><td><span class="mono">PTAME</span></td><td>—</td><td>—</td><td><a class="btn sec" href="FicheClient.html">Ouvrir</a></td></tr><tr><td><a href="FicheClient.html" style="text-decoration:none;color:inherit"><span style="display:inline-flex;align-items:center;gap:10px"><span class="av" style="background:#E2F0F8;color:#14587D">RT</span><span style="font-weight:500">RENAISSANCE TEXTILE SARL</span></span></a></td><td><span class="tag" style="background:#FFF4DE;color:#8A4B00">À compléter</span></td><td><span class="mono">TRENAISSANCE</span></td><td>—</td><td>—</td><td><a class="btn sec" href="FicheClient.html">Ouvrir</a></td></tr><tr><td><a href="FicheClient.html" style="text-decoration:none;color:inherit"><span style="display:inline-flex;align-items:center;gap:10px"><span class="av" style="background:#E5F4EA;color:#1B6B3A">SJ</span><span style="font-weight:500">SCI JOVA SUARL</span></span></a></td><td><span class="tag" style="background:#FFF4DE;color:#8A4B00">À compléter</span></td><td><span class="mono">TJSILATCHOM1</span></td><td>—</td><td>—</td><td><a class="btn sec" href="FicheClient.html">Ouvrir</a></td></tr><tr><td><a href="FicheClient.html" style="text-decoration:none;color:inherit"><span style="display:inline-flex;align-items:center;gap:10px"><span class="av" style="background:#FFF4DE;color:#8A4B00">CS</span><span style="font-weight:500">CAAVUC SARL</span></span></a></td><td><span class="tag" style="background:#FFF4DE;color:#8A4B00">À compléter</span></td><td><span class="mono">SCAAVUC</span></td><td>—</td><td>—</td><td><a class="btn sec" href="FicheClient.html">Ouvrir</a></td></tr><tr><td><a href="FicheClient.html" style="text-decoration:none;color:inherit"><span style="display:inline-flex;align-items:center;gap:10px"><span class="av" style="background:#FDE3E1;color:#A3261D">T</span><span style="font-weight:500">TCHOMGUEM SARL</span></span></a></td><td><span class="tag" style="background:#FFF4DE;color:#8A4B00">À compléter</span></td><td><span class="mono">STCHOMGUEM</span></td><td>—</td><td>—</td><td><a class="btn sec" href="FicheClient.html">Ouvrir</a></td></tr><tr><td><a href="FicheClient.html" style="text-decoration:none;color:inherit"><span style="display:inline-flex;align-items:center;gap:10px"><span class="av" style="background:#FFF4DE;color:#8A4B00">TS</span><span style="font-weight:500">TJOUIDJESSI SARL</span></span></a></td><td><span class="tag" style="background:#FFF4DE;color:#8A4B00">À compléter</span></td><td><span class="mono">STJOUIDJESSI</span></td><td>—</td><td>—</td><td><a class="btn sec" href="FicheClient.html">Ouvrir</a></td></tr><tr><td><a href="FicheClient.html" style="text-decoration:none;color:inherit"><span style="display:inline-flex;align-items:center;gap:10px"><span class="av" style="background:#E5F4EA;color:#1B6B3A">LS</span><span style="font-weight:500">LARIS SARL</span></span></a></td><td><span class="tag" style="background:#FFF4DE;color:#8A4B00">À compléter</span></td><td><span class="mono">SLARIS</span></td><td>—</td><td>—</td><td><a class="btn sec" href="FicheClient.html">Ouvrir</a></td></tr></tbody></table></div></div><div class="warn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg><span>NIU au format inhabituel : l'outil demande de le vérifier avant d'enregistrer, sans bloquer.</span></div></div>
+</main>
+</div>
+</div>
+</div>
+<script src="tdm-runtime.js"></script>
+<script>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+TDM.mount(Component);
+</script>
+</body>
+</html>

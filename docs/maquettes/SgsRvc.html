@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résultat · rapport RVC — Maquette TDM</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap">
+<style>
+
+.ph{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:24px}
+.ph p{margin:0}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #E3E8ED;border-radius:12px;overflow:hidden;margin-bottom:24px}
+.kp>a{display:block;padding:16px 20px 14px;border-left:1px solid #EEF1F4;text-decoration:none;color:#17232B}
+.kp>a:first-child{border-left:0}
+.kp>a:hover{background:#F8FAFB}
+.kp .k{display:flex;align-items:center;gap:6px;font-size:13px;color:#5B6B76;font-weight:500}
+.kp .v{display:flex;align-items:baseline;gap:8px;margin-top:8px;font-size:26px;font-weight:600;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.kp .v small{font-size:13px;font-weight:500;color:#5B6B76;letter-spacing:0}
+.kp .s{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;font-size:12.5px;color:#5B6B76}
+.dl{display:inline-flex;align-items:center;gap:3px;font-weight:600;padding:1px 6px;border-radius:5px}
+.up{color:#1B6B3A;background:#DDF1E4}.dn{color:#A3261D;background:#FDE3E1}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.sec-h h2{margin:0;font-size:15px;font-weight:600}
+.sec-h a{font-size:13px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:2px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{height:36px;padding:0 14px;text-align:left;font-size:12.5px;font-weight:500;color:#5B6B76;background:#F8FAFB;border-bottom:1px solid #EEF1F4;white-space:nowrap}
+.tbl td{height:56px;padding:0 14px;border-bottom:1px solid #EEF1F4;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover td{background:#F8FAFB}
+.tbl .r{text-align:right}
+.bdg{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:500;white-space:nowrap;border:1px solid transparent}
+.bdg::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.b-att{background:#FFF4DE;color:#8A4B00;border-color:#F6DFAF}
+.b-arr{background:#E2F0F8;color:#14587D;border-color:#C5DFEE}
+.b-out{background:#E5F4EA;color:#1B6B3A;border-color:#C3E4CE}
+.b-late{background:#FDE3E1;color:#A3261D;border-color:#F6C4BF}
+.av{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex:none}
+.stp{display:flex;align-items:center;gap:4px}
+.stp i{width:22px;height:4px;border-radius:2px;background:#E3E8ED}
+.stp i.on{background:#1F6E96}
+.al{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid #EEF1F4}
+.al:last-child{border-bottom:0}
+.al .ico{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none}
+.al b{display:block;font-size:13.5px;font-weight:600}
+.al span{display:block;font-size:13px;color:#5B6B76;margin-top:2px;line-height:1.45}
+.al a{font-size:13px;font-weight:500;text-decoration:none}
+.ch{display:flex;align-items:flex-end;gap:10px;height:150px;padding:0 4px}
+.ch div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.ch i{display:block;width:100%;max-width:34px;border-radius:5px 5px 2px 2px;background:#CFE5F2}
+.ch i.cur{background:#1F6E96}
+.ch span{font-size:11.5px;color:#5B6B76}
+.ev{display:flex;gap:12px;position:relative;padding:0 0 18px}
+.ev::before{content:"";position:absolute;left:13px;top:28px;bottom:2px;width:1px;background:#E3E8ED}
+.ev:last-child::before{display:none}
+.ev .ico{width:27px;height:27px;border-radius:50%;background:#F1F4F6;color:#34444E;display:flex;align-items:center;justify-content:center;flex:none;border:1px solid #E3E8ED}
+.ev p{margin:3px 0 0;font-size:13.5px;line-height:1.45}
+.ev time{display:block;font-size:12px;color:#5B6B76;margin-top:2px}
+
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:36px 24px;border:1.5px dashed #B9D8EA;border-radius:12px;background:#F7FBFD;text-align:center}
+.drop .ico{width:48px;height:48px;border-radius:12px;background:#E2F0F8;color:#1F6E96;display:flex;align-items:center;justify-content:center}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid #E3E8ED;border-radius:12px;overflow:hidden}
+.steps>div{padding:14px 16px;border-left:1px solid #EEF1F4}
+.steps>div:first-child{border-left:0}
+.steps b{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600}
+.steps b span{width:22px;height:22px;border-radius:50%;background:#E2F0F8;color:#14587D;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.steps p{margin:6px 0 0;font-size:12.5px;line-height:1.45;color:#5B6B76}
+.typ{display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:6px;font:600 11.5px 'Inter',sans-serif;letter-spacing:.02em}
+.t-di{background:#E2F0F8;color:#14587D}.t-rvc{background:#F3E8FB;color:#6B3B8C}
+.prog{height:6px;border-radius:3px;background:#EEF1F4;overflow:hidden}.prog i{display:block;height:100%;background:#1F6E96;border-radius:3px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:8px;font-size:13.5px;color:#5B6B76}
+.meta b{color:#17232B;font-weight:500}
+.warn{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px;border:1px solid #F6DFAF;background:#FFFAF0;border-radius:10px;font-size:14px;color:#6B3A00;margin-bottom:20px}
+.warn svg{color:#B86E00;flex:none}
+.share{display:flex;align-items:center;gap:8px}
+.share .bar{flex:1;min-width:60px}
+.fobs{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 6px}
+.fobs span{font:500 12.5px 'JetBrains Mono',monospace;background:#F1F4F6;border-radius:6px;padding:2px 7px;color:#34444E}
+.kp>div{display:block;padding:16px 20px 14px;border-left:1px solid #EEF1F4}
+.kp>div:first-child{border-left:0}
+.tbl tr.ex td{background:#F8FAFB;height:auto;padding-top:10px;padding-bottom:12px}
+.tbl tr.bad td{background:#FFFAF0}
+.tbl .ds{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:420px;font-size:13px;line-height:1.45;color:#34444E}
+.ctl{display:flex;gap:14px;align-items:flex-start;padding:14px 18px;border-top:1px solid #EEF1F4}
+.ctl:first-child{border-top:0}
+.ctl .st{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.ok{background:#E5F4EA;color:#1B6B3A}.ko{background:#FFF4DE;color:#B86E00}.nf{background:#F1F4F6;color:#5B6B76}
+.ctl b{display:block;font-size:14px;font-weight:600}
+.ctl p{margin:3px 0 0;font-size:13px;line-height:1.5;color:#5B6B76}
+
+.lnum{display:flex;flex-wrap:wrap;gap:4px;max-width:300px}
+.lnum span{font:500 12px 'JetBrains Mono',monospace;color:#14587D;background:#E2F0F8;border-radius:5px;padding:1px 6px}
+.lnum em{font-style:normal;font-size:12px;color:#5B6B76;padding:1px 2px}
+.lchip{display:inline-flex;align-items:center;gap:6px;font:500 12.5px 'JetBrains Mono',monospace;border:1px solid #E3E8ED;background:#fff;border-radius:7px;padding:3px 8px;color:#17232B}
+.lchip b{color:#14587D;font-weight:600}
+.lchip i{font-style:normal;color:#5B6B76}
+.typ{display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:6px;font:600 11.5px 'Inter',sans-serif;letter-spacing:.02em}
+.t-di{background:#E2F0F8;color:#14587D}.t-rvc{background:#F3E8FB;color:#6B3B8C}
+.cmp-same{background:#E5F4EA;color:#1B6B3A;border-color:#C3E4CE}
+.cmp-diff{background:#FFF4DE;color:#8A4B00;border-color:#F6DFAF}
+.cmp-recl{background:#F3E8FB;color:#6B3B8C;border-color:#E2CDF2}
+.cmp-miss{background:#FDE3E1;color:#A3261D;border-color:#F6C4BF}
+
+
+/*theme2: clair moderne, couleurs d'origine*/
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:#17232B;background:#F4F6F8;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+*{box-sizing:border-box}
+a{color:#1F6E96}a:hover{color:#195A7B}
+::selection{background:#CFE5F2}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.92em;letter-spacing:-.01em}
+.n,.num{font-variant-numeric:tabular-nums}
+/* coque */
+.app{display:flex;flex-wrap:wrap;align-items:stretch;min-height:100%;background:#F4F6F8}
+.sb{flex:0 0 244px;max-width:100%;padding:16px 12px 14px;display:flex;flex-direction:column;gap:18px}
+.sb-logo{display:block;padding:4px 10px 2px}
+.sb-logo img{display:block;width:142px;height:auto}
+.sb-k{display:flex;align-items:center;gap:8px;width:100%;min-height:38px;padding:0 10px;border:1px solid #E3E8ED;border-radius:9px;background:#fff;color:#5B6B76;font:400 13.5px 'Inter',sans-serif;cursor:pointer;box-shadow:0 1px 1px rgba(23,35,43,.03)}
+.sb-k:hover{border-color:#CBD3DA}
+.sb-k kbd{margin-left:auto;font:500 11px 'Inter',sans-serif;color:#5B6B76;background:#F4F6F8;border:1px solid #E3E8ED;border-radius:5px;padding:1px 5px}
+.sb nav{display:flex;flex-direction:column;gap:1px}
+.sb-h{margin:0 0 4px 10px;font-size:11.5px;font-weight:500;color:#6B7A85}
+.sb .nav{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border-radius:8px;border:1px solid transparent;color:#34444E;text-decoration:none;font-size:14px;font-weight:500;position:relative;background:none}
+.sb .nav svg{color:#6B7A85;flex:none}
+.sb .nav:hover{background:#E9EEF2;color:#17232B}
+.sb .nav.on{background:#fff;border-color:#E3E8ED;color:#17232B;font-weight:600;box-shadow:0 1px 2px rgba(23,35,43,.06)}
+.sb .nav.on svg{color:#1F6E96}
+.sb .nav .cnt{margin-left:auto;font-size:12px;font-weight:600;color:#14587D;background:#E2F0F8;border-radius:6px;padding:1px 7px}
+.sb .nav .cnt.r{color:#A3261D;background:#FDE3E1}
+.sb .nav::before{display:none}
+.sb-rh{margin-top:auto}
+.usr{display:flex;align-items:center;gap:10px;padding:8px 6px 0 8px;border-top:1px solid #E3E8ED;padding-top:14px}
+.usr i{width:32px;height:32px;border-radius:50%;background:#1F6E96;color:#fff;font:600 12px 'Inter',sans-serif;display:flex;align-items:center;justify-content:center;font-style:normal;flex:none}
+.usr b{display:block;font-size:13px;font-weight:600;color:#17232B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.usr span{display:block;font-size:12px;color:#5B6B76}
+.usr a{margin-left:auto;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;color:#5B6B76}
+.usr a:hover{background:#E9EEF2;color:#17232B}
+.pn{flex:999 1 560px;min-width:0;margin:8px 8px 8px 0;background:#fff;border:1px solid #E3E8ED;border-radius:14px;box-shadow:0 1px 3px rgba(23,35,43,.05);display:flex;flex-direction:column;overflow:hidden}
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;min-height:52px;padding:8px 20px 8px 28px;border-bottom:1px solid #EEF1F4}
+.bc{display:flex;align-items:center;gap:6px;font-size:13.5px;color:#5B6B76}
+.bc a{color:#5B6B76;text-decoration:none}.bc a:hover{color:#17232B}
+.bc b{color:#17232B;font-weight:500}
+.bc svg{color:#A9B5BE}
+.hd-r{margin-left:auto;display:flex;align-items:center;gap:4px}
+.ib{position:relative;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;border:0;background:none;color:#5B6B76;cursor:pointer}
+.ib:hover{background:#F1F4F6;color:#17232B}
+.ib b{position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%;background:#D64545;box-shadow:0 0 0 2px #fff}
+.ct{padding:28px 32px 48px}
+main h1{font-family:'Inter',sans-serif!important;font-size:24px!important;font-weight:600!important;letter-spacing:-.022em;line-height:1.25;color:#17232B}
+main h2,main h3{letter-spacing:-.01em}
+/* composants */
+.card{background:#fff;border:1px solid #E3E8ED;border-radius:12px;box-shadow:none}
+.card .t{font-size:15px;font-weight:600;color:#17232B}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 14px;border-radius:9px;font:500 14px 'Inter',sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;white-space:nowrap;transition:background .12s,border-color .12s,box-shadow .12s}
+.btn.pri{background:#1F6E96;color:#fff;box-shadow:0 1px 2px rgba(20,88,125,.3),inset 0 1px 0 rgba(255,255,255,.12)}
+.btn.pri:hover{background:#195A7B;color:#fff}
+.btn.sec{background:#fff;color:#17232B;border-color:#DCE2E7;box-shadow:0 1px 2px rgba(23,35,43,.05)}
+.btn.sec:hover{background:#F8FAFB;border-color:#CBD3DA;color:#17232B}
+.btn.gh{background:none;color:#34444E}.btn.gh:hover{background:#F1F4F6;color:#17232B}
+.btn:focus-visible,.chip:focus-visible,.tab:focus-visible,.seg:focus-visible,a:focus-visible,.ib:focus-visible{outline:2px solid #1F6E96;outline-offset:2px}
+.row .btn,.hr .btn,.fr .btn,.cr .btn,.pr .btn,.sr .btn,.mr .btn,td .btn{min-height:32px;padding:0 10px;font-size:13px}
+.inp{min-height:38px;border:1px solid #DCE2E7;border-radius:9px;padding:0 12px;font:inherit;font-size:14px;color:#17232B;background:#fff;width:100%;box-shadow:0 1px 1px rgba(23,35,43,.03);transition:border-color .12s,box-shadow .12s}
+.inp:hover{border-color:#CBD3DA}
+.inp:focus{outline:0;border-color:#1F6E96;box-shadow:0 0 0 3px rgba(31,110,150,.16)}
+.inp.ro,.inp[readonly]{background:#F8FAFB;color:#34444E}
+.inp.calc{font-weight:600}
+.lbl{display:block;margin:0 0 6px;font-size:13px;font-weight:500;color:#34444E}
+.help{margin:6px 0 0;font-size:12.5px;line-height:1.45;color:#5B6B76}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border:1px solid #E3E8ED;border-radius:8px;background:#fff;font:500 13px 'Inter',sans-serif;color:#34444E;cursor:pointer}
+.chip:hover{background:#F8FAFB}
+.chip .n{font-size:12px;color:#5B6B76}
+.chip.on{background:#E2F0F8;border-color:#B9D8EA;color:#14587D}
+.chip.on .n{color:#14587D}
+.tab{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 2px;margin-right:22px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;font:500 14px 'Inter',sans-serif;color:#5B6B76;cursor:pointer;text-decoration:none}
+.tab:hover{color:#17232B}
+.tab.on{color:#17232B;border-bottom-color:#1F6E96}
+.seg{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 14px;border:0;background:none;color:#5B6B76;font:500 13.5px 'Inter',sans-serif;text-decoration:none;cursor:pointer;border-radius:7px}
+.seg.on{background:#fff;color:#17232B;box-shadow:0 1px 2px rgba(23,35,43,.1),0 0 0 1px #E3E8ED}
+[role=group]:has(> .seg){background:#F1F4F6;border-radius:9px;padding:3px;gap:2px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:500;line-height:1.5;white-space:nowrap}
+/* tableaux en grille des autres écrans */
+.row,.hr,.fr,.cr,.pr,.sr,.mr{border-top-color:#EEF1F4!important}
+.row.head,.hr.head,.fr.head,.cr.head,.pr.head,.sr.head,.mr.head,.rt.head{background:#F8FAFB!important;color:#5B6B76!important;font-size:12.5px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important}
+.row:not(.head):hover,.hr:not(.head):not(.tot):hover,.cr:not(.head):hover,.pr:not(.head):hover,.sr:not(.head):not(.tot):hover{background:#F8FAFB!important}
+.fr.tot,.hr.tot,.sr.tot,.mr.tot{background:#F4F8FB!important;font-weight:600}
+.th{font-size:12.5px!important;font-weight:500!important;color:#5B6B76!important;text-transform:none!important;letter-spacing:0!important}
+.kv dt{color:#5B6B76;font-size:13px}
+.bar{height:6px;border-radius:3px;background:#EEF1F4;overflow:hidden}.bar>i{display:block;height:100%;border-radius:3px;background:#1F6E96}
+@media print{.sb,.hd,.noprint{display:none!important}}
+
+</style>
+</head>
+<body>
+<div id="app">
+<div class="app">
+<aside class="sb">
+<a class="sb-logo" href="Accueil.html"><img src="logo.png" alt="Transit des Montagnes"></a>
+<button class="sb-k" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Rechercher<kbd>Ctrl K</kbd></button>
+<nav aria-label="Navigation principale">
+<a class="nav" href="Accueil.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Accueil</span></a>
+<a class="nav" href="Main.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Nouvelle facture</span></a>
+<a class="nav" href="Conteneurs.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg><span>Conteneurs</span><span class="cnt r">3</span></a>
+<a class="nav" href="Archivage.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg><span>Archivage</span></a>
+<a class="nav" href="Hadd.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg><span>Registre H.A.D</span></a>
+<a class="nav" href="Cotation.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Facture &amp; Cotation</span></a>
+<a class="nav on" href="SgsImport.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 9h8M8 12h8M8 15h5"/></svg><span>Analyse D.I SGS</span></a>
+</nav>
+<nav aria-label="Données de référence">
+<p class="sb-h">Données</p>
+<a class="nav" href="Clients.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .7 3.5 2.4 3.5 5.5"/></svg><span>Clients</span></a>
+<a class="nav" href="Fournisseurs.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 9h8v12M4 21h16M8 8h1M8 12h1M8 16h1M16 13h1M16 17h1"/></svg><span>Fournisseurs</span></a>
+<a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg><span>Produits</span></a>
+</nav>
+<nav class="sb-rh" aria-label="Ressources humaines">
+<p class="sb-h">RH</p>
+<a class="nav" href="Utilisateurs.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>Utilisateurs</span></a>
+<a class="nav" href="Salaires.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 10v4M18 10v4"/></svg><span>Salaires</span></a>
+</nav>
+<div class="usr"><i>TM</i><div style="min-width:0"><b>Transit des Montagnes</b><span>Administrateur</span></div><a href="Connexion.html" aria-label="Se déconnecter" title="Se déconnecter"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h11"/></svg></a></div>
+</aside>
+<div class="pn">
+<header class="hd">
+<nav class="bc" aria-label="Fil d'Ariane"><a href="SgsImport.html">Analyse D.I SGS</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><a href="SgsAnalyse.html">SGS-31555-12</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><b>Rapport RVC</b></nav>
+<div class="hd-r">
+<button class="ib" type="button" aria-label="Aide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></svg></button>
+<button class="ib" type="button" aria-label="Notifications, 2 nouvelles"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b></b></button>
+</div>
+</header>
+<main class="ct">
+
+<div style="max-width:1220px">
+<div class="ph" style="margin-bottom:18px">
+<div>
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="typ t-rvc">RVC</span><h1 style="margin:0">Rapport sur la valeur et le classement</h1><span class="bdg b-out">Contrôles OK</span></div>
+<div class="meta"><span>Dossier <b class="mono">SGS-31555-12</b></span><span>GU N° <b class="mono">IM394218</b></span><span><b>189</b> pages</span><span>Fichier <b>RVC_SGS-31555-12.pdf</b></span><span>Lié à la <a href="SgsAnalyse.html" style="text-decoration:none;font-weight:500">D.I analysée le 08/12</a></span></div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn sec" type="button" onClick="{{goCmp}}">Comparer avec la D.I</button>
+<button class="btn pri" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8l6 8M15 8l-6 8"/></svg>Exporter Excel</button>
+</div>
+</div>
+
+<section class="kp" aria-label="Résumé" style="grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:20px">
+<div><span class="k">Pages lues</span><span class="v">189</span><span class="s"><span>sur 189 · filigrane ignoré</span></span></div>
+<div><span class="k">Lignes numérotées</span><span class="v">10 487</span><span class="s"><span>n° 1 à 10 487, sans trou</span></span></div>
+<div><span class="k">Positions tarifaires</span><span class="v">41</span><span class="s"><span>codes HS distincts</span></span></div>
+<div><span class="k">Origines</span><span class="v">4</span><span class="s"><span>CN, MM, KH, IN</span></span></div>
+<div><span class="k">FOB total</span><span class="v">31 904,17</span><span class="s"><span>en devise</span></span></div>
+</section>
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;border-bottom:1px solid #EEF1F4;margin-bottom:16px" role="tablist">
+<button class="{{tRec}}" type="button" role="tab" aria-selected="{{isRec}}" onClick="{{goRec}}">Récap par position</button>
+<button class="{{tDet}}" type="button" role="tab" aria-selected="{{isDet}}" onClick="{{goDet}}">Détail</button>
+<button class="{{tOri}}" type="button" role="tab" aria-selected="{{isOri}}" onClick="{{goOri}}">Par origine</button>
+<button class="{{tCmp}}" type="button" role="tab" aria-selected="{{isCmp}}" onClick="{{goCmp}}">Comparaison D.I / RVC<span class="pill" style="background:#F3E8FB;color:#6B3B8C">3 écarts</span></button>
+<button class="{{tCtl}}" type="button" role="tab" aria-selected="{{isCtl}}" onClick="{{goCtl}}">Contrôles</button>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px">
+<span style="font-size:13px;color:#5B6B76">Portée</span>
+<div role="group" aria-label="Portée" style="display:inline-flex"><button class="seg" type="button">Tout le document</button><button class="seg on" type="button">Page 2</button></div>
+<span style="font-size:12.5px;color:#5B6B76">Lignes 24 à 79 · 56 lignes · FOB 178,77 (valeurs réelles de ta page 2)</span>
+</div>
+
+<template data-sc="if" value="{{isRec}}" hint-placeholder-val="{{ true }}">
+<div class="card" style="overflow-x:auto">
+<table class="tbl" style="min-width:980px">
+<thead><tr><th scope="col" style="width:36px"></th><th scope="col">Position tarifaire</th><th scope="col">Article</th><th scope="col" class="r">Apparitions</th><th scope="col">N° de ligne</th><th scope="col" class="r">Quantité</th><th scope="col" class="r">FOB total</th><th scope="col" style="width:150px">Part du FOB</th></tr></thead>
+<tbody>
+<template data-sc="for" list="{{recap}}" as="r" hint-placeholder-count="10">
+<tr onClick="{{r.toggle}}" style="cursor:pointer">
+<td><span style="{{r.chevStyle}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></td>
+<td><span class="mono" style="font-weight:600;display:block">{{r.hs}}</span><span class="mono" style="font-size:11.5px;color:#5B6B76">{{r.dot}}</span></td>
+<td style="color:#34444E;font-size:13.5px">{{r.cat}}</td>
+<td class="r n" style="font-weight:600">{{r.count}}</td>
+<td><span class="lnum"><template data-sc="for" list="{{r.first}}" as="x" hint-placeholder-count="3"><span>{{x}}</span></template><em>{{r.more}}</em></span></td>
+<td class="r n">{{r.qty}}</td>
+<td class="r n" style="font-weight:600">{{r.fob}}</td>
+<td><span class="share"><span class="bar"><i style="{{r.shareStyle}}"></i></span><span class="n" style="font-size:12.5px;color:#5B6B76;width:34px;text-align:right">{{r.pctTxt}}</span></span></td>
+</tr>
+<template data-sc="if" value="{{r.open}}" hint-placeholder-val="{{ false }}">
+<tr class="ex"><td></td><td colspan="7"><p style="margin:0 0 8px;font-size:12.5px;color:#5B6B76">Le code <b class="mono" style="color:#17232B">{{r.hs}}</b> apparaît {{r.count}} fois, aux lignes suivantes (n° de ligne · FOB) :</p><div style="display:flex;flex-wrap:wrap;gap:6px"><template data-sc="for" list="{{r.lines}}" as="l" hint-placeholder-count="6"><span class="lchip"><b>n° {{l.n}}</b><i>·</i>{{l.f}}</span></template></div></td></tr>
+</template>
+</template>
+</tbody>
+<tfoot><tr><td style="border-top:1px solid #E3E8ED;height:48px"></td><td colspan="2" style="border-top:1px solid #E3E8ED;font-weight:600;padding:0 14px">Total page 2 · 24 positions</td><td class="r n" style="border-top:1px solid #E3E8ED;font-weight:600;padding:0 14px">56</td><td style="border-top:1px solid #E3E8ED"></td><td class="r n" style="border-top:1px solid #E3E8ED;font-weight:600;padding:0 14px">67</td><td class="r n" style="border-top:1px solid #E3E8ED;font-weight:600;padding:0 14px">178,77</td><td style="border-top:1px solid #E3E8ED"></td></tr></tfoot>
+</table>
+</div>
+</template>
+
+<template data-sc="if" value="{{isDet}}" hint-placeholder-val="{{ false }}">
+<div class="card" style="overflow-x:auto">
+<table class="tbl" style="min-width:900px">
+<thead><tr><th scope="col" class="r" style="width:64px">N°</th><th scope="col" class="r" style="width:60px">Page</th><th scope="col">Position</th><th scope="col">Article · référence</th><th scope="col">Origine</th><th scope="col" class="r">Qté</th><th scope="col">Unité</th><th scope="col" class="r">FOB</th></tr></thead>
+<tbody>
+<template data-sc="for" list="{{detail}}" as="d" hint-placeholder-count="10">
+<tr><td class="r"><span class="mono" style="font-weight:600;color:#14587D">{{d.n}}</span></td><td class="r n" style="color:#5B6B76">2</td><td><span class="mono" style="font-weight:600">{{d.hs}}</span></td><td style="font-size:13.5px;color:#34444E">{{d.desc}}</td><td class="mono">{{d.o}}</td><td class="r n">{{d.q}}</td><td style="color:#5B6B76">UNI</td><td class="r n" style="font-weight:600">{{d.f}}</td></tr>
+</template>
+</tbody>
+</table>
+</div>
+<p style="margin:12px 0 0;font-size:12.5px;color:#5B6B76">Affichage des lignes 24 à 37 · les codes HS « 6402.99.00.000 » sont ramenés à 11 chiffres pour la comparaison avec la D.I.</p>
+</template>
+
+<template data-sc="if" value="{{isOri}}" hint-placeholder-val="{{ false }}">
+<div class="card" style="overflow-x:auto;max-width:760px">
+<table class="tbl">
+<thead><tr><th scope="col">Pays d'origine</th><th scope="col" class="r">Apparitions</th><th scope="col" class="r">FOB total</th><th scope="col">Part du FOB</th></tr></thead>
+<tbody>
+<tr><td><span class="mono" style="font-weight:600">CN</span><span style="margin-left:10px;color:#34444E">Chine</span></td><td class="r n">44</td><td class="r n" style="font-weight:600">143,80</td><td style="width:240px"><span class="share"><span class="bar"><i style="width:80%"></i></span><span class="n" style="font-size:12.5px;color:#5B6B76;width:34px;text-align:right">80 %</span></span></td></tr>
+<tr><td><span class="mono" style="font-weight:600">MM</span><span style="margin-left:10px;color:#34444E">Myanmar</span></td><td class="r n">8</td><td class="r n" style="font-weight:600">20,83</td><td style="width:240px"><span class="share"><span class="bar"><i style="width:12%"></i></span><span class="n" style="font-size:12.5px;color:#5B6B76;width:34px;text-align:right">12 %</span></span></td></tr>
+<tr><td><span class="mono" style="font-weight:600">KH</span><span style="margin-left:10px;color:#34444E">Cambodge</span></td><td class="r n">2</td><td class="r n" style="font-weight:600">7,82</td><td style="width:240px"><span class="share"><span class="bar"><i style="width:4%"></i></span><span class="n" style="font-size:12.5px;color:#5B6B76;width:34px;text-align:right">4 %</span></span></td></tr>
+<tr><td><span class="mono" style="font-weight:600">IN</span><span style="margin-left:10px;color:#34444E">Inde</span></td><td class="r n">2</td><td class="r n" style="font-weight:600">6,32</td><td style="width:240px"><span class="share"><span class="bar"><i style="width:4%"></i></span><span class="n" style="font-size:12.5px;color:#5B6B76;width:34px;text-align:right">4 %</span></span></td></tr>
+</tbody>
+</table>
+</div>
+</template>
+
+<template data-sc="if" value="{{isCmp}}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px">
+<div class="card" style="padding:14px 16px"><p style="margin:0;font-size:12.5px;color:#5B6B76">Positions identiques</p><p style="margin:4px 0 0;font-size:22px;font-weight:600">36</p></div>
+<div class="card" style="padding:14px 16px"><p style="margin:0;font-size:12.5px;color:#5B6B76">Écarts de FOB</p><p style="margin:4px 0 0;font-size:22px;font-weight:600;color:#8A4B00">1</p></div>
+<div class="card" style="padding:14px 16px"><p style="margin:0;font-size:12.5px;color:#5B6B76">Reclassements SGS</p><p style="margin:4px 0 0;font-size:22px;font-weight:600;color:#6B3B8C">1</p></div>
+<div class="card" style="padding:14px 16px"><p style="margin:0;font-size:12.5px;color:#5B6B76">Absents d'un document</p><p style="margin:4px 0 0;font-size:22px;font-weight:600;color:#A3261D">1</p></div>
+</div>
+<div class="card" style="overflow-x:auto">
+<table class="tbl" style="min-width:860px">
+<thead><tr><th scope="col" rowspan="2">Position</th><th scope="col" colspan="2" class="r" style="border-bottom:0">D.I</th><th scope="col" colspan="2" class="r" style="border-bottom:0">RVC</th><th scope="col" rowspan="2">Résultat</th></tr>
+<tr><th scope="col" class="r">Apparitions</th><th scope="col" class="r">FOB</th><th scope="col" class="r">Apparitions</th><th scope="col" class="r">FOB</th></tr></thead>
+<tbody>
+<tr><td><span class="mono" style="font-weight:600">42022200000</span></td><td class="r n">1 284</td><td class="r n">4 318,62</td><td class="r n">1 279</td><td class="r n">4 296,54</td><td><span class="bdg cmp-diff">Écart FOB −22,08</span></td></tr>
+<tr><td><span class="mono" style="font-weight:600">62114200000</span></td><td class="r n">612</td><td class="r n">1 802,40</td><td class="r n">612</td><td class="r n">1 802,40</td><td><span class="bdg cmp-same">Identique</span></td></tr>
+<tr><td><span class="mono" style="font-weight:600">64039900000</span></td><td class="r n">388</td><td class="r n">1 566,20</td><td class="r n">376</td><td class="r n">1 520,14</td><td><span class="bdg cmp-recl">12 lignes reclassées en 64041900000</span></td></tr>
+<tr><td><span class="mono" style="font-weight:600">64041900000</span></td><td class="r n">41</td><td class="r n">96,14</td><td class="r n">53</td><td class="r n">142,20</td><td><span class="bdg cmp-recl">12 lignes venues de 64039900000</span></td></tr>
+<tr><td><span class="mono" style="font-weight:600">42023200000</span></td><td class="r n">541</td><td class="r n">1 204,88</td><td class="r n">541</td><td class="r n">1 204,88</td><td><span class="bdg cmp-same">Identique</span></td></tr>
+<tr><td><span class="mono" style="font-weight:600">61103000000</span></td><td class="r n">—</td><td class="r n">—</td><td class="r n">96</td><td class="r n">611,52</td><td><span class="bdg cmp-miss">Absent de la D.I</span></td></tr>
+<tr><td><span class="mono" style="font-weight:600">62046300000</span></td><td class="r n">297</td><td class="r n">1 011,75</td><td class="r n">297</td><td class="r n">1 011,75</td><td><span class="bdg cmp-same">Identique</span></td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin:12px 0 0;font-size:12.5px;color:#5B6B76">Comparaison sur tout le document (valeurs d'exemple). Un reclassement = des articles déclarés sous un code et classés sous un autre par la SGS.</p>
+</template>
+
+<template data-sc="if" value="{{isCtl}}" hint-placeholder-val="{{ false }}">
+<div class="card" style="overflow:hidden">
+<div class="ctl"><span class="st ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><b>Numérotation continue</b><p>Lignes n° 1 à 10 487 : aucun numéro manquant, aucun doublon.</p></div></div>
+<div class="ctl"><span class="st ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><b>Filigrane « COPY » écarté</b><p>Présent sur les 189 pages, retiré du texte avant la lecture des lignes.</p></div></div>
+<div class="ctl"><span class="st ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><b>Codes HS normalisés</b><p>10 487 codes au format 0000.00.00.000 ramenés à 11 chiffres.</p></div></div>
+<div class="ctl"><span class="st ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><b>Quantité, unité, origine et FOB présents</b><p>10 487 lignes complètes.</p></div></div>
+<div class="ctl"><span class="st ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><b>Somme du récap = somme du détail</b><p>31 904,17 de part et d'autre.</p></div></div>
+</div>
+</template>
+</div>
+
+</main>
+</div>
+</div>
+</div>
+<script src="tdm-runtime.js"></script>
+<script>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const tab = s.tab || 'rec';
+const open = s.open === undefined ? '42022200000' : s.open;
+const RECAP = [{"hs": "42022200000", "dot": "4202.22.00.000", "cat": "Hand Bag", "count": 13, "qty": 13, "fob": "27,63", "lines": [{"n": 39, "f": "2.00"}, {"n": 42, "f": "2.00"}, {"n": 44, "f": "3.82"}, {"n": 45, "f": "2.00"}, {"n": 47, "f": "2.00"}, {"n": 48, "f": "2.00"}, {"n": 49, "f": "2.00"}, {"n": 52, "f": "2.00"}, {"n": 59, "f": "2.00"}, {"n": 60, "f": "2.31"}, {"n": 63, "f": "1.50"}, {"n": 66, "f": "2.00"}, {"n": 77, "f": "2.00"}], "pct": "15", "share": "100", "first": ["39", "42", "44", "45", "47"], "more": "+8"}, {"hs": "64029900000", "dot": "6402.99.00.000", "cat": "Footwear", "count": 9, "qty": 13, "fob": "26,57", "lines": [{"n": 24, "f": "2.00"}, {"n": 26, "f": "2.08"}, {"n": 27, "f": "4.16"}, {"n": 32, "f": "2.08"}, {"n": 35, "f": "4.62"}, {"n": 53, "f": "3.70"}, {"n": 56, "f": "1.85"}, {"n": 71, "f": "2.08"}, {"n": 72, "f": "4.00"}], "pct": "15", "share": "96", "first": ["24", "26", "27", "32", "35"], "more": "+4"}, {"hs": "61103000000", "dot": "6110.30.00.000", "cat": "Apparel", "count": 3, "qty": 5, "fob": "19,10", "lines": [{"n": 36, "f": "7.64"}, {"n": 64, "f": "3.82"}, {"n": 76, "f": "7.64"}], "pct": "11", "share": "69", "first": ["36", "64", "76"], "more": ""}, {"hs": "62044300000", "dot": "6204.43.00.000", "cat": "Apparel", "count": 3, "qty": 3, "fob": "12,00", "lines": [{"n": 25, "f": "4.00"}, {"n": 73, "f": "4.00"}, {"n": 78, "f": "4.00"}], "pct": "7", "share": "43", "first": ["25", "73", "78"], "more": ""}, {"hs": "64041900000", "dot": "6404.19.00.000", "cat": "Footwear", "count": 3, "qty": 3, "fob": "10,65", "lines": [{"n": 31, "f": "4.17"}, {"n": 37, "f": "4.17"}, {"n": 75, "f": "2.31"}], "pct": "6", "share": "39", "first": ["31", "37", "75"], "more": ""}, {"hs": "42023200000", "dot": "4202.32.00.000", "cat": "Wallet", "count": 4, "qty": 4, "fob": "8,32", "lines": [{"n": 40, "f": "2.08"}, {"n": 51, "f": "1.85"}, {"n": 57, "f": "2.08"}, {"n": 58, "f": "2.31"}], "pct": "5", "share": "30", "first": ["40", "51", "57", "58"], "more": ""}, {"hs": "64039900000", "dot": "6403.99.00.000", "cat": "Footwear", "count": 2, "qty": 2, "fob": "8,00", "lines": [{"n": 43, "f": "4.00"}, {"n": 65, "f": "4.00"}], "pct": "4", "share": "29", "first": ["43", "65"], "more": ""}, {"hs": "62114200000", "dot": "6211.42.00.000", "cat": "Apparel", "count": 1, "qty": 2, "fob": "7,64", "lines": [{"n": 29, "f": "7.64"}], "pct": "4", "share": "28", "first": ["29"], "more": ""}, {"hs": "42022100000", "dot": "4202.21.00.000", "cat": "Hand Bag", "count": 1, "qty": 1, "fob": "7,00", "lines": [{"n": 33, "f": "7.00"}], "pct": "4", "share": "25", "first": ["33"], "more": ""}, {"hs": "42021200000", "dot": "4202.12.00.000", "cat": "Travel", "count": 1, "qty": 1, "fob": "6,94", "lines": [{"n": 70, "f": "6.94"}], "pct": "4", "share": "25", "first": ["70"], "more": ""}, {"hs": "61046900000", "dot": "6104.69.00.000", "cat": "Apparel", "count": 1, "qty": 1, "fob": "4,17", "lines": [{"n": 61, "f": "4.17"}], "pct": "2", "share": "15", "first": ["61"], "more": ""}, {"hs": "62046900000", "dot": "6204.69.00.000", "cat": "Apparel", "count": 1, "qty": 2, "fob": "4,00", "lines": [{"n": 30, "f": "4.00"}], "pct": "2", "share": "14", "first": ["30"], "more": ""}, {"hs": "62142000000", "dot": "6214.20.00.000", "cat": "Scarves", "count": 1, "qty": 2, "fob": "4,00", "lines": [{"n": 34, "f": "4.00"}], "pct": "2", "share": "14", "first": ["34"], "more": ""}, {"hs": "65050000000", "dot": "6505.00.00.000", "cat": "Hats", "count": 1, "qty": 2, "fob": "4,00", "lines": [{"n": 41, "f": "4.00"}], "pct": "2", "share": "14", "first": ["41"], "more": ""}, {"hs": "62114300000", "dot": "6211.43.00.000", "cat": "Apparel", "count": 1, "qty": 2, "fob": "4,00", "lines": [{"n": 50, "f": "4.00"}], "pct": "2", "share": "14", "first": ["50"], "more": ""}, {"hs": "62046200000", "dot": "6204.62.00.000", "cat": "Apparel", "count": 1, "qty": 1, "fob": "4,00", "lines": [{"n": 68, "f": "4.00"}], "pct": "2", "share": "14", "first": ["68"], "more": ""}, {"hs": "62149000000", "dot": "6214.90.00.000", "cat": "Scarves", "count": 2, "qty": 2, "fob": "3,93", "lines": [{"n": 28, "f": "2.32"}, {"n": 69, "f": "1.61"}], "pct": "2", "share": "14", "first": ["28", "69"], "more": ""}, {"hs": "62046300000", "dot": "6204.63.00.000", "cat": "Apparel", "count": 1, "qty": 1, "fob": "3,82", "lines": [{"n": 67, "f": "3.82"}], "pct": "2", "share": "14", "first": ["67"], "more": ""}, {"hs": "66019900000", "dot": "6601.99.00.000", "cat": "Waterproof", "count": 2, "qty": 2, "fob": "3,61", "lines": [{"n": 46, "f": "2.00"}, {"n": 62, "f": "1.61"}], "pct": "2", "share": "13", "first": ["46", "62"], "more": ""}, {"hs": "42022900000", "dot": "4202.29.00.000", "cat": "Party", "count": 1, "qty": 1, "fob": "2,00", "lines": [{"n": 54, "f": "2.00"}], "pct": "1", "share": "7", "first": ["54"], "more": ""}, {"hs": "91021100000", "dot": "9102.11.00.000", "cat": "Watches", "count": 1, "qty": 1, "fob": "2,00", "lines": [{"n": 74, "f": "2.00"}], "pct": "1", "share": "7", "first": ["74"], "more": ""}, {"hs": "71171900000", "dot": "7117.19.00.000", "cat": "Stainless Steel", "count": 1, "qty": 1, "fob": "2,00", "lines": [{"n": 79, "f": "2.00"}], "pct": "1", "share": "7", "first": ["79"], "more": ""}, {"hs": "62144000000", "dot": "6214.40.00.000", "cat": "Scarves", "count": 1, "qty": 1, "fob": "1,78", "lines": [{"n": 55, "f": "1.78"}], "pct": "1", "share": "6", "first": ["55"], "more": ""}, {"hs": "62143000000", "dot": "6214.30.00.000", "cat": "Scarves", "count": 1, "qty": 1, "fob": "1,61", "lines": [{"n": 38, "f": "1.61"}], "pct": "1", "share": "6", "first": ["38"], "more": ""}];
+const DETAIL = [{"n": 24, "hs": "64029900000", "dot": "6402.99.00.000", "desc": "FOOTWEAR 238512_EC40", "o": "CN", "q": 1, "f": "2.00"}, {"n": 25, "hs": "62044300000", "dot": "6204.43.00.000", "desc": "APPAREL 241587_GYL", "o": "CN", "q": 1, "f": "4.00"}, {"n": 26, "hs": "64029900000", "dot": "6402.99.00.000", "desc": "FOOTWEAR 227253_BK38", "o": "CN", "q": 1, "f": "2.08"}, {"n": 27, "hs": "64029900000", "dot": "6402.99.00.000", "desc": "FOOTWEAR 227253_EC40", "o": "CN", "q": 2, "f": "4.16"}, {"n": 28, "hs": "62149000000", "dot": "6214.90.00.000", "desc": "SCARVES 236709_LBM", "o": "IN", "q": 1, "f": "2.32"}, {"n": 29, "hs": "62114200000", "dot": "6211.42.00.000", "desc": "APPAREL 241338_BKM", "o": "CN", "q": 2, "f": "7.64"}, {"n": 30, "hs": "62046900000", "dot": "6204.69.00.000", "desc": "APPAREL 238059_ECS", "o": "KH", "q": 2, "f": "4.00"}, {"n": 31, "hs": "64041900000", "dot": "6404.19.00.000", "desc": "FOOTWEAR 239864_BK36", "o": "CN", "q": 1, "f": "4.17"}, {"n": 32, "hs": "64029900000", "dot": "6402.99.00.000", "desc": "FOOTWEAR 238512_EC36", "o": "CN", "q": 1, "f": "2.08"}, {"n": 33, "hs": "42022100000", "dot": "4202.21.00.000", "desc": "HAND BAG 241262_BNM", "o": "CN", "q": 1, "f": "7.00"}, {"n": 34, "hs": "62142000000", "dot": "6214.20.00.000", "desc": "SCARVES 234167_OLM", "o": "IN", "q": 2, "f": "4.00"}, {"n": 35, "hs": "64029900000", "dot": "6402.99.00.000", "desc": "FOOTWEAR 237583_BK40", "o": "CN", "q": 2, "f": "4.62"}, {"n": 36, "hs": "61103000000", "dot": "6110.30.00.000", "desc": "APPAREL 239720_BRM-L", "o": "CN", "q": 2, "f": "7.64"}, {"n": 37, "hs": "64041900000", "dot": "6404.19.00.000", "desc": "FOOTWEAR 239864_TU39", "o": "CN", "q": 1, "f": "4.17"}];
+const recap = RECAP.map((r) => {
+const isOpen = open === r.hs;
+return { ...r, pctTxt: r.pct + ' %', shareStyle: 'width:' + r.share + '%', open: isOpen,
+chevStyle: 'display:inline-flex;color:#6B7A85;' + (isOpen ? 'transform:rotate(90deg)' : ''),
+toggle: () => this.setState({ open: isOpen ? null : r.hs }) };
+});
+const go = (t) => () => this.setState({ tab: t });
+const T = (k) => 'tab' + (tab === k ? ' on' : '');
+return {
+isRec: tab === 'rec', isDet: tab === 'det', isOri: tab === 'ori', isCmp: tab === 'cmp', isCtl: tab === 'ctl',
+tRec: T('rec'), tDet: T('det'), tOri: T('ori'), tCmp: T('cmp'), tCtl: T('ctl'),
+goRec: go('rec'), goDet: go('det'), goOri: go('ori'), goCmp: go('cmp'), goCtl: go('ctl'),
+recap, detail: DETAIL
+};
+}
+}
+TDM.mount(Component);
+</script>
+</body>
+</html>

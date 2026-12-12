@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connexion — Maquette TDM</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap">
+<style>
+
+.ft{display:flex;gap:14px;align-items:flex-start}
+.ft i{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;font-style:normal}
+.ft b{display:block;font-size:15px;font-weight:600;color:#fff}
+.ft span{display:block;margin-top:2px;font-size:14px;line-height:1.5;color:#D3E6F2}
+
+
+/*theme2: clair moderne, couleurs d'origine*/
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:#17232B;background:#F4F6F8;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+*{box-sizing:border-box}
+a{color:#1F6E96}a:hover{color:#195A7B}
+::selection{background:#CFE5F2}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.92em;letter-spacing:-.01em}
+.n,.num{font-variant-numeric:tabular-nums}
+/* coque */
+.app{display:flex;flex-wrap:wrap;align-items:stretch;min-height:100%;background:#F4F6F8}
+.sb{flex:0 0 244px;max-width:100%;padding:16px 12px 14px;display:flex;flex-direction:column;gap:18px}
+.sb-logo{display:block;padding:4px 10px 2px}
+.sb-logo img{display:block;width:142px;height:auto}
+.sb-k{display:flex;align-items:center;gap:8px;width:100%;min-height:38px;padding:0 10px;border:1px solid #E3E8ED;border-radius:9px;background:#fff;color:#5B6B76;font:400 13.5px 'Inter',sans-serif;cursor:pointer;box-shadow:0 1px 1px rgba(23,35,43,.03)}
+.sb-k:hover{border-color:#CBD3DA}
+.sb-k kbd{margin-left:auto;font:500 11px 'Inter',sans-serif;color:#5B6B76;background:#F4F6F8;border:1px solid #E3E8ED;border-radius:5px;padding:1px 5px}
+.sb nav{display:flex;flex-direction:column;gap:1px}
+.sb-h{margin:0 0 4px 10px;font-size:11.5px;font-weight:500;color:#6B7A85}
+.sb .nav{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border-radius:8px;border:1px solid transparent;color:#34444E;text-decoration:none;font-size:14px;font-weight:500;position:relative;background:none}
+.sb .nav svg{color:#6B7A85;flex:none}
+.sb .nav:hover{background:#E9EEF2;color:#17232B}
+.sb .nav.on{background:#fff;border-color:#E3E8ED;color:#17232B;font-weight:600;box-shadow:0 1px 2px rgba(23,35,43,.06)}
+.sb .nav.on svg{color:#1F6E96}
+.sb .nav .cnt{margin-left:auto;font-size:12px;font-weight:600;color:#14587D;background:#E2F0F8;border-radius:6px;padding:1px 7px}
+.sb .nav .cnt.r{color:#A3261D;background:#FDE3E1}
+.sb .nav::before{display:none}
+.sb-rh{margin-top:auto}
+.usr{display:flex;align-items:center;gap:10px;padding:8px 6px 0 8px;border-top:1px solid #E3E8ED;padding-top:14px}
+.usr i{width:32px;height:32px;border-radius:50%;background:#1F6E96;color:#fff;font:600 12px 'Inter',sans-serif;display:flex;align-items:center;justify-content:center;font-style:normal;flex:none}
+.usr b{display:block;font-size:13px;font-weight:600;color:#17232B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.usr span{display:block;font-size:12px;color:#5B6B76}
+.usr a{margin-left:auto;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;color:#5B6B76}
+.usr a:hover{background:#E9EEF2;color:#17232B}
+.pn{flex:999 1 560px;min-width:0;margin:8px 8px 8px 0;background:#fff;border:1px solid #E3E8ED;border-radius:14px;box-shadow:0 1px 3px rgba(23,35,43,.05);display:flex;flex-direction:column;overflow:hidden}
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;min-height:52px;padding:8px 20px 8px 28px;border-bottom:1px solid #EEF1F4}
+.bc{display:flex;align-items:center;gap:6px;font-size:13.5px;color:#5B6B76}
+.bc a{color:#5B6B76;text-decoration:none}.bc a:hover{color:#17232B}
+.bc b{color:#17232B;font-weight:500}
+.bc svg{color:#A9B5BE}
+.hd-r{margin-left:auto;display:flex;align-items:center;gap:4px}
+.ib{position:relative;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;border:0;background:none;color:#5B6B76;cursor:pointer}
+.ib:hover{background:#F1F4F6;color:#17232B}
+.ib b{position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%;background:#D64545;box-shadow:0 0 0 2px #fff}
+.ct{padding:28px 32px 48px}
+main h1{font-family:'Inter',sans-serif!important;font-size:24px!important;font-weight:600!important;letter-spacing:-.022em;line-height:1.25;color:#17232B}
+main h2,main h3{letter-spacing:-.01em}
+/* composants */
+.card{background:#fff;border:1px solid #E3E8ED;border-radius:12px;box-shadow:none}
+.card .t{font-size:15px;font-weight:600;color:#17232B}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 14px;border-radius:9px;font:500 14px 'Inter',sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;white-space:nowrap;transition:background .12s,border-color .12s,box-shadow .12s}
+.btn.pri{background:#1F6E96;color:#fff;box-shadow:0 1px 2px rgba(20,88,125,.3),inset 0 1px 0 rgba(255,255,255,.12)}
+.btn.pri:hover{background:#195A7B;color:#fff}
+.btn.sec{background:#fff;color:#17232B;border-color:#DCE2E7;box-shadow:0 1px 2px rgba(23,35,43,.05)}
+.btn.sec:hover{background:#F8FAFB;border-color:#CBD3DA;color:#17232B}
+.btn.gh{background:none;color:#34444E}.btn.gh:hover{background:#F1F4F6;color:#17232B}
+.btn:focus-visible,.chip:focus-visible,.tab:focus-visible,.seg:focus-visible,a:focus-visible,.ib:focus-visible{outline:2px solid #1F6E96;outline-offset:2px}
+.row .btn,.hr .btn,.fr .btn,.cr .btn,.pr .btn,.sr .btn,.mr .btn,td .btn{min-height:32px;padding:0 10px;font-size:13px}
+.inp{min-height:38px;border:1px solid #DCE2E7;border-radius:9px;padding:0 12px;font:inherit;font-size:14px;color:#17232B;background:#fff;width:100%;box-shadow:0 1px 1px rgba(23,35,43,.03);transition:border-color .12s,box-shadow .12s}
+.inp:hover{border-color:#CBD3DA}
+.inp:focus{outline:0;border-color:#1F6E96;box-shadow:0 0 0 3px rgba(31,110,150,.16)}
+.inp.ro,.inp[readonly]{background:#F8FAFB;color:#34444E}
+.inp.calc{font-weight:600}
+.lbl{display:block;margin:0 0 6px;font-size:13px;font-weight:500;color:#34444E}
+.help{margin:6px 0 0;font-size:12.5px;line-height:1.45;color:#5B6B76}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border:1px solid #E3E8ED;border-radius:8px;background:#fff;font:500 13px 'Inter',sans-serif;color:#34444E;cursor:pointer}
+.chip:hover{background:#F8FAFB}
+.chip .n{font-size:12px;color:#5B6B76}
+.chip.on{background:#E2F0F8;border-color:#B9D8EA;color:#14587D}
+.chip.on .n{color:#14587D}
+.tab{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 2px;margin-right:22px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;font:500 14px 'Inter',sans-serif;color:#5B6B76;cursor:pointer;text-decoration:none}
+.tab:hover{color:#17232B}
+.tab.on{color:#17232B;border-bottom-color:#1F6E96}
+.seg{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 14px;border:0;background:none;color:#5B6B76;font:500 13.5px 'Inter',sans-serif;text-decoration:none;cursor:pointer;border-radius:7px}
+.seg.on{background:#fff;color:#17232B;box-shadow:0 1px 2px rgba(23,35,43,.1),0 0 0 1px #E3E8ED}
+[role=group]:has(> .seg){background:#F1F4F6;border-radius:9px;padding:3px;gap:2px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:500;line-height:1.5;white-space:nowrap}
+/* tableaux en grille des autres écrans */
+.row,.hr,.fr,.cr,.pr,.sr,.mr{border-top-color:#EEF1F4!important}
+.row.head,.hr.head,.fr.head,.cr.head,.pr.head,.sr.head,.mr.head,.rt.head{background:#F8FAFB!important;color:#5B6B76!important;font-size:12.5px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important}
+.row:not(.head):hover,.hr:not(.head):not(.tot):hover,.cr:not(.head):hover,.pr:not(.head):hover,.sr:not(.head):not(.tot):hover{background:#F8FAFB!important}
+.fr.tot,.hr.tot,.sr.tot,.mr.tot{background:#F4F8FB!important;font-weight:600}
+.th{font-size:12.5px!important;font-weight:500!important;color:#5B6B76!important;text-transform:none!important;letter-spacing:0!important}
+.kv dt{color:#5B6B76;font-size:13px}
+.bar{height:6px;border-radius:3px;background:#EEF1F4;overflow:hidden}.bar>i{display:block;height:100%;border-radius:3px;background:#1F6E96}
+@media print{.sb,.hd,.noprint{display:none!important}}
+
+</style>
+</head>
+<body>
+<div id="app">
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;background:#F4F6F8;padding:10px;gap:10px">
+<section style="flex:1 1 560px;position:relative;overflow:hidden;background:#1A6690;color:#fff;border-radius:16px;padding:44px 52px;display:flex;flex-direction:column;justify-content:space-between;gap:44px;min-height:560px">
+<svg aria-hidden="true" viewBox="0 0 720 260" preserveAspectRatio="none" style="position:absolute;left:0;right:0;bottom:0;width:100%;height:260px" fill="none">
+<path d="M0 200 L120 110 L190 160 L300 60 L400 150 L470 100 L580 180 L650 130 L720 170" stroke="rgba(255,255,255,.16)" stroke-width="1.5"/>
+<path d="M0 230 L110 150 L190 195 L300 100 L410 185 L480 140 L590 210 L660 165 L720 200" stroke="rgba(255,255,255,.11)" stroke-width="1.5"/>
+<path d="M0 255 L100 190 L190 225 L300 140 L420 215 L490 180 L600 240 L670 200 L720 230" stroke="rgba(255,255,255,.07)" stroke-width="1.5"/>
+</svg>
+<span style="position:relative;align-self:flex-start;display:block;background:#fff;border-radius:12px;padding:10px 16px"><img src="logo.png" alt="Transit des Montagnes" style="width:150px;height:auto;display:block"></span>
+<div style="position:relative;max-width:500px">
+<p style="margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#BFE0F3">Commissionnaire en douane agréé · Douala</p>
+<h1 style="margin:0 0 30px;font-size:38px;line-height:1.12;font-weight:600;letter-spacing:-.03em;color:#fff">Transit, conteneurs et facturation au même endroit.</h1>
+<div style="display:flex;flex-direction:column;gap:18px">
+<div class="ft"><i><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></i><div><b>Factures et cotations</b><span>Proforma, commerciale, débours et prestations, prêtes à exporter.</span></div></div>
+<div class="ft"><i><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></i><div><b>Suivi des conteneurs</b><span>Dates attendues, reports, arrivées et sorties.</span></div></div>
+<div class="ft"><i><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg></i><div><b>Archives et traçabilité</b><span>Chaque dossier, chaque proforma, chaque facture retrouvés en un clic.</span></div></div>
+</div>
+</div>
+<p style="position:relative;margin:0;font-size:12.5px;color:#BFE0F3">© 2026 Transit des Montagnes · Douala, Cameroun</p>
+</section>
+<section style="flex:1 1 460px;display:flex;align-items:center;justify-content:center;padding:40px 24px">
+<div style="width:100%;max-width:380px">
+<h2 style="margin:0;font-size:26px;font-weight:600;letter-spacing:-.025em">Connexion</h2>
+<p style="margin:6px 0 28px;font-size:14.5px;color:#5B6B76">Entrez vos identifiants pour accéder à votre espace.</p>
+<form onsubmit="return false" aria-label="Connexion">
+<div style="margin-bottom:16px"><label class="lbl" for="lg">Identifiant</label><input class="inp" id="lg" type="text" autocomplete="username" placeholder="Votre identifiant" style="min-height:42px"></div>
+<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:baseline"><label class="lbl" for="pw">Mot de passe</label><a href="Connexion.html" style="font-size:13px;font-weight:500;text-decoration:none">Mot de passe oublié ?</a></div><input class="inp" id="pw" type="password" autocomplete="current-password" placeholder="••••••••" style="min-height:42px"></div>
+<label style="display:flex;gap:10px;align-items:center;min-height:40px;margin-bottom:14px;font-size:14px;color:#34444E;cursor:pointer"><input type="checkbox" style="width:16px;height:16px;accent-color:#1F6E96"> Rester connecté sur cet ordinateur</label>
+<a class="btn pri" href="Accueil.html" style="width:100%;min-height:42px">Se connecter</a>
+</form>
+<p style="margin:28px 0 0;padding-top:18px;border-top:1px solid #E3E8ED;font-size:13px;line-height:1.5;color:#5B6B76">Accès réservé à l'équipe. Pour un nouveau compte, contactez l'administrateur.</p>
+</div>
+</section>
+</div>
+</div>
+<script src="tdm-runtime.js"></script>
+<script>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+TDM.mount(Component);
+</script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accueil — Maquette TDM</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap">
+<style>
+
+.ph{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:24px}
+.ph p{margin:0}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #E3E8ED;border-radius:12px;overflow:hidden;margin-bottom:24px}
+.kp>a{display:block;padding:16px 20px 14px;border-left:1px solid #EEF1F4;text-decoration:none;color:#17232B}
+.kp>a:first-child{border-left:0}
+.kp>a:hover{background:#F8FAFB}
+.kp .k{display:flex;align-items:center;gap:6px;font-size:13px;color:#5B6B76;font-weight:500}
+.kp .v{display:flex;align-items:baseline;gap:8px;margin-top:8px;font-size:26px;font-weight:600;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.kp .v small{font-size:13px;font-weight:500;color:#5B6B76;letter-spacing:0}
+.kp .s{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;font-size:12.5px;color:#5B6B76}
+.dl{display:inline-flex;align-items:center;gap:3px;font-weight:600;padding:1px 6px;border-radius:5px}
+.up{color:#1B6B3A;background:#DDF1E4}.dn{color:#A3261D;background:#FDE3E1}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.sec-h h2{margin:0;font-size:15px;font-weight:600}
+.sec-h a{font-size:13px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:2px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{height:36px;padding:0 14px;text-align:left;font-size:12.5px;font-weight:500;color:#5B6B76;background:#F8FAFB;border-bottom:1px solid #EEF1F4;white-space:nowrap}
+.tbl td{height:56px;padding:0 14px;border-bottom:1px solid #EEF1F4;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover td{background:#F8FAFB}
+.tbl .r{text-align:right}
+.bdg{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:500;white-space:nowrap;border:1px solid transparent}
+.bdg::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.b-att{background:#FFF4DE;color:#8A4B00;border-color:#F6DFAF}
+.b-arr{background:#E2F0F8;color:#14587D;border-color:#C5DFEE}
+.b-out{background:#E5F4EA;color:#1B6B3A;border-color:#C3E4CE}
+.b-late{background:#FDE3E1;color:#A3261D;border-color:#F6C4BF}
+.av{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex:none}
+.stp{display:flex;align-items:center;gap:4px}
+.stp i{width:22px;height:4px;border-radius:2px;background:#E3E8ED}
+.stp i.on{background:#1F6E96}
+.al{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid #EEF1F4}
+.al:last-child{border-bottom:0}
+.al .ico{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none}
+.al b{display:block;font-size:13.5px;font-weight:600}
+.al span{display:block;font-size:13px;color:#5B6B76;margin-top:2px;line-height:1.45}
+.al a{font-size:13px;font-weight:500;text-decoration:none}
+.ch{display:flex;align-items:flex-end;gap:10px;height:150px;padding:0 4px}
+.ch div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.ch i{display:block;width:100%;max-width:34px;border-radius:5px 5px 2px 2px;background:#CFE5F2}
+.ch i.cur{background:#1F6E96}
+.ch span{font-size:11.5px;color:#5B6B76}
+.ev{display:flex;gap:12px;position:relative;padding:0 0 18px}
+.ev::before{content:"";position:absolute;left:13px;top:28px;bottom:2px;width:1px;background:#E3E8ED}
+.ev:last-child::before{display:none}
+.ev .ico{width:27px;height:27px;border-radius:50%;background:#F1F4F6;color:#34444E;display:flex;align-items:center;justify-content:center;flex:none;border:1px solid #E3E8ED}
+.ev p{margin:3px 0 0;font-size:13.5px;line-height:1.45}
+.ev time{display:block;font-size:12px;color:#5B6B76;margin-top:2px}
+
+
+/*theme2: clair moderne, couleurs d'origine*/
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:#17232B;background:#F4F6F8;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+*{box-sizing:border-box}
+a{color:#1F6E96}a:hover{color:#195A7B}
+::selection{background:#CFE5F2}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.92em;letter-spacing:-.01em}
+.n,.num{font-variant-numeric:tabular-nums}
+/* coque */
+.app{display:flex;flex-wrap:wrap;align-items:stretch;min-height:100%;background:#F4F6F8}
+.sb{flex:0 0 244px;max-width:100%;padding:16px 12px 14px;display:flex;flex-direction:column;gap:18px}
+.sb-logo{display:block;padding:4px 10px 2px}
+.sb-logo img{display:block;width:142px;height:auto}
+.sb-k{display:flex;align-items:center;gap:8px;width:100%;min-height:38px;padding:0 10px;border:1px solid #E3E8ED;border-radius:9px;background:#fff;color:#5B6B76;font:400 13.5px 'Inter',sans-serif;cursor:pointer;box-shadow:0 1px 1px rgba(23,35,43,.03)}
+.sb-k:hover{border-color:#CBD3DA}
+.sb-k kbd{margin-left:auto;font:500 11px 'Inter',sans-serif;color:#5B6B76;background:#F4F6F8;border:1px solid #E3E8ED;border-radius:5px;padding:1px 5px}
+.sb nav{display:flex;flex-direction:column;gap:1px}
+.sb-h{margin:0 0 4px 10px;font-size:11.5px;font-weight:500;color:#6B7A85}
+.sb .nav{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border-radius:8px;border:1px solid transparent;color:#34444E;text-decoration:none;font-size:14px;font-weight:500;position:relative;background:none}
+.sb .nav svg{color:#6B7A85;flex:none}
+.sb .nav:hover{background:#E9EEF2;color:#17232B}
+.sb .nav.on{background:#fff;border-color:#E3E8ED;color:#17232B;font-weight:600;box-shadow:0 1px 2px rgba(23,35,43,.06)}
+.sb .nav.on svg{color:#1F6E96}
+.sb .nav .cnt{margin-left:auto;font-size:12px;font-weight:600;color:#14587D;background:#E2F0F8;border-radius:6px;padding:1px 7px}
+.sb .nav .cnt.r{color:#A3261D;background:#FDE3E1}
+.sb .nav::before{display:none}
+.sb-rh{margin-top:auto}
+.usr{display:flex;align-items:center;gap:10px;padding:8px 6px 0 8px;border-top:1px solid #E3E8ED;padding-top:14px}
+.usr i{width:32px;height:32px;border-radius:50%;background:#1F6E96;color:#fff;font:600 12px 'Inter',sans-serif;display:flex;align-items:center;justify-content:center;font-style:normal;flex:none}
+.usr b{display:block;font-size:13px;font-weight:600;color:#17232B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.usr span{display:block;font-size:12px;color:#5B6B76}
+.usr a{margin-left:auto;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;color:#5B6B76}
+.usr a:hover{background:#E9EEF2;color:#17232B}
+.pn{flex:999 1 560px;min-width:0;margin:8px 8px 8px 0;background:#fff;border:1px solid #E3E8ED;border-radius:14px;box-shadow:0 1px 3px rgba(23,35,43,.05);display:flex;flex-direction:column;overflow:hidden}
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;min-height:52px;padding:8px 20px 8px 28px;border-bottom:1px solid #EEF1F4}
+.bc{display:flex;align-items:center;gap:6px;font-size:13.5px;color:#5B6B76}
+.bc a{color:#5B6B76;text-decoration:none}.bc a:hover{color:#17232B}
+.bc b{color:#17232B;font-weight:500}
+.bc svg{color:#A9B5BE}
+.hd-r{margin-left:auto;display:flex;align-items:center;gap:4px}
+.ib{position:relative;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;border:0;background:none;color:#5B6B76;cursor:pointer}
+.ib:hover{background:#F1F4F6;color:#17232B}
+.ib b{position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%;background:#D64545;box-shadow:0 0 0 2px #fff}
+.ct{padding:28px 32px 48px}
+main h1{font-family:'Inter',sans-serif!important;font-size:24px!important;font-weight:600!important;letter-spacing:-.022em;line-height:1.25;color:#17232B}
+main h2,main h3{letter-spacing:-.01em}
+/* composants */
+.card{background:#fff;border:1px solid #E3E8ED;border-radius:12px;box-shadow:none}
+.card .t{font-size:15px;font-weight:600;color:#17232B}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 14px;border-radius:9px;font:500 14px 'Inter',sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;white-space:nowrap;transition:background .12s,border-color .12s,box-shadow .12s}
+.btn.pri{background:#1F6E96;color:#fff;box-shadow:0 1px 2px rgba(20,88,125,.3),inset 0 1px 0 rgba(255,255,255,.12)}
+.btn.pri:hover{background:#195A7B;color:#fff}
+.btn.sec{background:#fff;color:#17232B;border-color:#DCE2E7;box-shadow:0 1px 2px rgba(23,35,43,.05)}
+.btn.sec:hover{background:#F8FAFB;border-color:#CBD3DA;color:#17232B}
+.btn.gh{background:none;color:#34444E}.btn.gh:hover{background:#F1F4F6;color:#17232B}
+.btn:focus-visible,.chip:focus-visible,.tab:focus-visible,.seg:focus-visible,a:focus-visible,.ib:focus-visible{outline:2px solid #1F6E96;outline-offset:2px}
+.row .btn,.hr .btn,.fr .btn,.cr .btn,.pr .btn,.sr .btn,.mr .btn,td .btn{min-height:32px;padding:0 10px;font-size:13px}
+.inp{min-height:38px;border:1px solid #DCE2E7;border-radius:9px;padding:0 12px;font:inherit;font-size:14px;color:#17232B;background:#fff;width:100%;box-shadow:0 1px 1px rgba(23,35,43,.03);transition:border-color .12s,box-shadow .12s}
+.inp:hover{border-color:#CBD3DA}
+.inp:focus{outline:0;border-color:#1F6E96;box-shadow:0 0 0 3px rgba(31,110,150,.16)}
+.inp.ro,.inp[readonly]{background:#F8FAFB;color:#34444E}
+.inp.calc{font-weight:600}
+.lbl{display:block;margin:0 0 6px;font-size:13px;font-weight:500;color:#34444E}
+.help{margin:6px 0 0;font-size:12.5px;line-height:1.45;color:#5B6B76}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border:1px solid #E3E8ED;border-radius:8px;background:#fff;font:500 13px 'Inter',sans-serif;color:#34444E;cursor:pointer}
+.chip:hover{background:#F8FAFB}
+.chip .n{font-size:12px;color:#5B6B76}
+.chip.on{background:#E2F0F8;border-color:#B9D8EA;color:#14587D}
+.chip.on .n{color:#14587D}
+.tab{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 2px;margin-right:22px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;font:500 14px 'Inter',sans-serif;color:#5B6B76;cursor:pointer;text-decoration:none}
+.tab:hover{color:#17232B}
+.tab.on{color:#17232B;border-bottom-color:#1F6E96}
+.seg{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 14px;border:0;background:none;color:#5B6B76;font:500 13.5px 'Inter',sans-serif;text-decoration:none;cursor:pointer;border-radius:7px}
+.seg.on{background:#fff;color:#17232B;box-shadow:0 1px 2px rgba(23,35,43,.1),0 0 0 1px #E3E8ED}
+[role=group]:has(> .seg){background:#F1F4F6;border-radius:9px;padding:3px;gap:2px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:500;line-height:1.5;white-space:nowrap}
+/* tableaux en grille des autres écrans */
+.row,.hr,.fr,.cr,.pr,.sr,.mr{border-top-color:#EEF1F4!important}
+.row.head,.hr.head,.fr.head,.cr.head,.pr.head,.sr.head,.mr.head,.rt.head{background:#F8FAFB!important;color:#5B6B76!important;font-size:12.5px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important}
+.row:not(.head):hover,.hr:not(.head):not(.tot):hover,.cr:not(.head):hover,.pr:not(.head):hover,.sr:not(.head):not(.tot):hover{background:#F8FAFB!important}
+.fr.tot,.hr.tot,.sr.tot,.mr.tot{background:#F4F8FB!important;font-weight:600}
+.th{font-size:12.5px!important;font-weight:500!important;color:#5B6B76!important;text-transform:none!important;letter-spacing:0!important}
+.kv dt{color:#5B6B76;font-size:13px}
+.bar{height:6px;border-radius:3px;background:#EEF1F4;overflow:hidden}.bar>i{display:block;height:100%;border-radius:3px;background:#1F6E96}
+@media print{.sb,.hd,.noprint{display:none!important}}
+
+</style>
+</head>
+<body>
+<div id="app">
+<div class="app">
+<aside class="sb">
+<a class="sb-logo" href="Accueil.html"><img src="logo.png" alt="Transit des Montagnes"></a>
+<button class="sb-k" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Rechercher<kbd>Ctrl K</kbd></button>
+<nav aria-label="Navigation principale">
+<a class="nav on" href="Accueil.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Accueil</span></a>
+<a class="nav" href="Main.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Nouvelle facture</span></a>
+<a class="nav" href="Conteneurs.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg><span>Conteneurs</span><span class="cnt r">3</span></a>
+<a class="nav" href="Archivage.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg><span>Archivage</span></a>
+<a class="nav" href="Hadd.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg><span>Registre H.A.D</span></a>
+<a class="nav" href="Cotation.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Facture &amp; Cotation</span></a>
+<a class="nav" href="SgsImport.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 9h8M8 12h8M8 15h5"/></svg><span>Analyse D.I SGS</span></a>
+</nav>
+<nav aria-label="Données de référence">
+<p class="sb-h">Données</p>
+<a class="nav" href="Clients.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .7 3.5 2.4 3.5 5.5"/></svg><span>Clients</span></a>
+<a class="nav" href="Fournisseurs.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 9h8v12M4 21h16M8 8h1M8 12h1M8 16h1M16 13h1M16 17h1"/></svg><span>Fournisseurs</span></a>
+<a class="nav" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg><span>Produits</span></a>
+</nav>
+<nav class="sb-rh" aria-label="Ressources humaines">
+<p class="sb-h">RH</p>
+<a class="nav" href="Utilisateurs.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>Utilisateurs</span></a>
+<a class="nav" href="Salaires.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 10v4M18 10v4"/></svg><span>Salaires</span></a>
+</nav>
+<div class="usr"><i>TM</i><div style="min-width:0"><b>Transit des Montagnes</b><span>Administrateur</span></div><a href="Connexion.html" aria-label="Se déconnecter" title="Se déconnecter"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h11"/></svg></a></div>
+</aside>
+<div class="pn">
+<header class="hd">
+<nav class="bc" aria-label="Fil d'Ariane"><b>Accueil</b></nav>
+<div class="hd-r">
+<button class="ib" type="button" aria-label="Aide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></svg></button>
+<button class="ib" type="button" aria-label="Notifications, 2 nouvelles"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b></b></button>
+</div>
+</header>
+<main class="ct">
+
+<div style="max-width:1180px">
+<div class="ph">
+<div><p style="font-size:13px;color:#5B6B76;margin-bottom:4px">Vendredi 27 novembre 2026</p><h1 style="margin:0">Bonjour, voici l'essentiel du jour</h1></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<a class="btn sec" href="Cotation.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Nouvelle cotation</a>
+<a class="btn pri" href="Main.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nouvelle facture</a>
+</div>
+</div>
+
+<section class="kp" aria-label="Indicateurs">
+<a href="Conteneurs.html"><span class="k"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l2 4h14l2-4M5 17V9h14v8M9 9V5h6v4"/></svg>Conteneurs attendus</span><span class="v">3</span><span class="s"><span>ce mois-ci</span><span class="dl dn">1 en retard</span></span></a>
+<a href="Conteneurs.html"><span class="k"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>Au port, à sortir</span><span class="v">3</span><span class="s"><span>arrivés depuis 4 j en moyenne</span></span></a>
+<a href="Fournisseurs.html"><span class="k"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Proformas en cours</span><span class="v">2</span><span class="s"><span>1 320 balles à facturer</span></span></a>
+<a href="Hadd.html"><span class="k"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg>H.A.D de novembre</span><span class="v">1 349 470<small>FCFA</small></span><span class="s"><span>5 dossiers</span><span class="dl up">+11 % vs oct.</span></span></a>
+</section>
+
+<div style="display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:24px;align-items:start">
+<div style="display:flex;flex-direction:column;gap:24px;min-width:0">
+<section>
+<div class="sec-h"><h2>Conteneurs à suivre</h2><a href="Conteneurs.html">Tous les conteneurs<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+<div class="card" style="overflow-x:auto">
+<table class="tbl" style="min-width:640px">
+<thead><tr><th scope="col">Conteneur</th><th scope="col">Client</th><th scope="col">Proforma</th><th scope="col">Date</th><th scope="col">Statut</th><th scope="col">Parcours</th></tr></thead>
+<tbody>
+<tr>
+<td><a href="Fiche.html" class="mono" style="font-weight:600;color:#17232B;text-decoration:none">TMCU 000001 1</a><span style="margin-left:8px;font-size:12px;color:#5B6B76">40'</span></td>
+<td><span style="display:inline-flex;align-items:center;gap:10px"><span class="av" style="background:#E2F0F8;color:#14587D">GS</span>GUYTAL SARL</span></td>
+<td><a href="FicheProforma.html" class="mono" style="text-decoration:none">189/2026</a></td>
+<td class="n" style="color:#34444E">att. 09/11</td>
+<td><span class="bdg b-late">Retard 18 j</span></td>
+<td><span class="stp" aria-label="Étape 0 sur 3"><i class=""></i><i class=""></i><i class=""></i></span></td>
+</tr>
+<tr>
+<td><a href="Fiche.html" class="mono" style="font-weight:600;color:#17232B;text-decoration:none">TMCU 000002 1</a><span style="margin-left:8px;font-size:12px;color:#5B6B76">40'</span></td>
+<td><span style="display:inline-flex;align-items:center;gap:10px"><span class="av" style="background:#F3E8FB;color:#6B3B8C">JS</span>JOVELL SARL</span></td>
+<td><a href="FicheProforma.html" class="mono" style="text-decoration:none">201/2026</a></td>
+<td class="n" style="color:#34444E">att. 27/11</td>
+<td><span class="bdg b-att">Aujourd&#39;hui</span></td>
+<td><span class="stp" aria-label="Étape 0 sur 3"><i class=""></i><i class=""></i><i class=""></i></span></td>
+</tr>
+<tr>
+<td><a href="Fiche.html" class="mono" style="font-weight:600;color:#17232B;text-decoration:none">TMCU 000003 1</a><span style="margin-left:8px;font-size:12px;color:#5B6B76">40'</span></td>
+<td><span style="display:inline-flex;align-items:center;gap:10px"><span class="av" style="background:#E2F0F8;color:#14587D">GS</span>GUYTAL SARL</span></td>
+<td><a href="FicheProforma.html" class="mono" style="text-decoration:none">189/2026</a></td>
+<td class="n" style="color:#34444E">att. 01/12</td>
+<td><span class="bdg b-att">Dans 4 j</span></td>
+<td><span class="stp" aria-label="Étape 0 sur 3"><i class=""></i><i class=""></i><i class=""></i></span></td>
+</tr>
+<tr>
+<td><a href="Fiche.html" class="mono" style="font-weight:600;color:#17232B;text-decoration:none">TMCU 000004 1</a><span style="margin-left:8px;font-size:12px;color:#5B6B76">40'</span></td>
+<td><span style="display:inline-flex;align-items:center;gap:10px"><span class="av" style="background:#E5F4EA;color:#1B6B3A">ES</span>EMAMA SARL</span></td>
+<td><a href="FicheProforma.html" class="mono" style="text-decoration:none">152/2026</a></td>
+<td class="n" style="color:#34444E">arr. 03/11</td>
+<td><span class="bdg b-arr">Au port</span></td>
+<td><span class="stp" aria-label="Étape 2 sur 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td>
+</tr>
+<tr>
+<td><a href="Fiche.html" class="mono" style="font-weight:600;color:#17232B;text-decoration:none">TMCU 000005 1</a><span style="margin-left:8px;font-size:12px;color:#5B6B76">40'</span></td>
+<td><span style="display:inline-flex;align-items:center;gap:10px"><span class="av" style="background:#F3E8FB;color:#6B3B8C">JS</span>JOVELL SARL</span></td>
+<td><a href="FicheProforma.html" class="mono" style="text-decoration:none">201/2026</a></td>
+<td class="n" style="color:#34444E">arr. 07/11</td>
+<td><span class="bdg b-arr">Au port</span></td>
+<td><span class="stp" aria-label="Étape 2 sur 3"><i class="on"></i><i class="on"></i><i class=""></i></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<div class="sec-h"><h2>H.A.D afférents 2026</h2><a href="Hadd.html">Ouvrir le registre<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+<div class="card" style="padding:20px 22px 16px">
+<div style="display:flex;flex-wrap:wrap;gap:8px 40px;margin-bottom:18px">
+<div><p style="margin:0;font-size:12.5px;color:#5B6B76">Cumul de l'année</p><p style="margin:4px 0 0;font-size:20px;font-weight:600;letter-spacing:-.02em" class="n">12 486 210 <span style="font-size:13px;color:#5B6B76;font-weight:500">FCFA</span></p></div>
+<div><p style="margin:0;font-size:12.5px;color:#5B6B76">Retenue 5 %</p><p style="margin:4px 0 0;font-size:20px;font-weight:600;letter-spacing:-.02em" class="n">624 311</p></div>
+<div><p style="margin:0;font-size:12.5px;color:#5B6B76">Reçu</p><p style="margin:4px 0 0;font-size:20px;font-weight:600;letter-spacing:-.02em" class="n">11 861 899</p></div>
+</div>
+<div class="ch" role="img" aria-label="H.A.D par mois, de janvier à novembre 2026">
+<div><i style="height:52%"></i><span>J</span></div>
+<div><i style="height:61%"></i><span>F</span></div>
+<div><i style="height:70%"></i><span>M</span></div>
+<div><i style="height:58%"></i><span>A</span></div>
+<div><i style="height:74%"></i><span>M</span></div>
+<div><i style="height:88%"></i><span>J</span></div>
+<div><i style="height:66%"></i><span>J</span></div>
+<div><i style="height:79%"></i><span>A</span></div>
+<div><i style="height:71%"></i><span>S</span></div>
+<div><i style="height:83%"></i><span>O</span></div>
+<div><i class="cur" style="height:92%"></i><span>N</span></div>
+</div>
+</div>
+</section>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:24px;min-width:0">
+<section>
+<div class="sec-h"><h2>À traiter</h2><span style="font-size:12.5px;color:#5B6B76">3 points</span></div>
+<div class="card" style="overflow:hidden">
+<div class="al"><span class="ico" style="background:#FDE3E1;color:#A3261D"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg></span><div style="flex:1;min-width:0"><b>Conteneur en retard</b><span>TMCU 000001 1 (GUYTAL SARL) était attendu le 09/11.</span><a href="Conteneurs.html">Modifier la date ›</a></div></div>
+<div class="al"><span class="ico" style="background:#FFF4DE;color:#8A4B00"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></span><div style="flex:1;min-width:0"><b>3 conteneurs au port</b><span>Arrivés et pas encore sortis.</span><a href="Conteneurs.html">Voir les conteneurs ›</a></div></div>
+<div class="al"><span class="ico" style="background:#E2F0F8;color:#14587D"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><div style="flex:1;min-width:0"><b>Proforma 189/2026 à 67 %</b><span>Reste 520 balles · 19 860,00 € à facturer.</span><a href="FicheProforma.html">Ouvrir la proforma ›</a></div></div>
+</div>
+</section>
+
+<section>
+<div class="sec-h"><h2>Activité récente</h2></div>
+<div style="padding:4px 2px 0">
+<div class="ev"><span class="ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><div><p>Facture commerciale <a class="mono" href="Apercu.html" style="text-decoration:none">EX-000841-2026</a> créée</p><time>Hier, 16:20</time></div></div>
+<div class="ev"><span class="ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><p>Conteneur <span class="mono">TMCU 000001 1</span> reporté au 14/11</p><time>12/11/2026</time></div></div>
+<div class="ev"><span class="ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg></span><div><p>Dossier <a class="mono" href="Dossier.html" style="text-decoration:none">MEDUWO548087</a> archivé · 9 fichiers</p><time>09/11/2026</time></div></div>
+<div class="ev"><span class="ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .7 3.5 2.4 3.5 5.5"/></svg></span><div><p>Client <a href="FicheClient.html" style="text-decoration:none">FRANCK TEXTILES</a> ajouté</p><time>05/11/2026</time></div></div>
+</div>
+</section>
+</div>
+</div>
+</div>
+
+</main>
+</div>
+</div>
+</div>
+<script src="tdm-runtime.js"></script>
+<script>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+TDM.mount(Component);
+</script>
+</body>
+</html>
